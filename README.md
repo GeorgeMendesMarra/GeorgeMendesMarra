@@ -9,6 +9,7 @@
 ![Struts](https://img.shields.io/badge/Apache%20Struts-2D3E50?style=for-the-badge&logo=apache&logoColor=white)
 ![EJB](https://img.shields.io/badge/EJB-5382A1?style=for-the-badge&logo=java&logoColor=white)
 ![Tomcat](https://img.shields.io/badge/Apache%20Tomcat-F8DC75?style=for-the-badge&logo=apachetomcat&logoColor=black)
+![Status](https://img.shields.io/badge/status-em%20desenvolvimento-success)
 > **"Antes de ensinar uma linguagem, é preciso compreender a arquitetura que existe por trás dela."**
 
 Bem-vindo ao meu laboratório de software.
