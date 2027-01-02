@@ -1,6 +1,6 @@
-# 🐘 Tutorial — Back-End com PHP e MySQL
+# 🐘 Tutorial de Back-End com PHP - Do Zero à API
 
-Uma API REST em camadas, feita com **PHP puro**, do computador do aluno até a hospedagem com cPanel.
+Um guia passo a passo para quem **nunca viu PHP**! Você começa com um "Olá, mundo" e termina com uma API REST conectada ao banco de dados.
 
 **Curso:** Análise e Desenvolvimento de Sistemas — ADS · **Instituição:** UniAlfa · **Disciplina:** Programação Web II · **Professor:** George Mendes Marra
 
@@ -8,112 +8,462 @@ Uma API REST em camadas, feita com **PHP puro**, do computador do aluno até a h
 
 ## 📌 Índice
 
-1. [O que vamos construir](#1-o-que-vamos-construir)
-2. [Estrutura do projeto](#2-estrutura-do-projeto)
-3. [Banco de dados](#3-banco-de-dados)
-4. [Configuração e conexão](#4-configuração-e-conexão)
-5. [Ponto de entrada e rotas](#5-ponto-de-entrada-e-rotas)
-6. [Camada Repository](#6-camada-repository)
-7. [Camada Service](#7-camada-service)
-8. [Camada Controller](#8-camada-controller)
-9. [Rodando no computador](#9-rodando-no-computador)
-10. [Testando a API](#10-testando-a-api)
-11. [Consumindo no front-end](#11-consumindo-no-front-end)
-12. [Publicando no cPanel](#12-publicando-no-cpanel)
-13. [E o SOAP?](#13-e-o-soap)
-14. [Problemas comuns](#14-problemas-comuns)
-15. [Exercícios](#15-exercícios)
-16. [Próximos passos](#16-próximos-passos)
+1. [Como Usar Este Tutorial](#-como-usar-este-tutorial)
+2. [Lição 1: O que é PHP?](#-lição-1-o-que-é-php)
+3. [Lição 2: Preparando o Ambiente](#-lição-2-preparando-o-ambiente)
+4. [Lição 3: Variáveis](#-lição-3-variáveis)
+5. [Lição 4: Condições](#-lição-4-condições)
+6. [Lição 5: Arrays e Repetição](#-lição-5-arrays-e-repetição)
+7. [Lição 6: Funções](#-lição-6-funções)
+8. [Lição 7: Formulários](#-lição-7-formulários)
+9. [Lição 8: Classes](#-lição-8-classes)
+10. [Lição 9: Criando o Banco de Dados](#-lição-9-criando-o-banco-de-dados)
+11. [Lição 10: Conectando o PHP ao Banco](#-lição-10-conectando-o-php-ao-banco)
+12. [Lição 11: Sua Primeira API](#-lição-11-sua-primeira-api)
+13. [Lição 12: Organizando em Camadas](#-lição-12-organizando-em-camadas)
+14. [Lição 13: Testando a API no Postman](#-lição-13-testando-a-api-no-postman)
+15. [Lição 14: Front-End e Serviços Externos](#-lição-14-front-end-e-serviços-externos)
+16. [Agora é a Sua Vez: o Projeto N1](#-agora-é-a-sua-vez-o-projeto-n1)
+17. [Erros Comuns](#-erros-comuns)
+18. [Alternativa: Rodando com Docker](#-alternativa-rodando-com-docker)
+19. [Conclusão](#-conclusão)
+20. [Links Úteis](#-links-úteis)
 
 ---
 
-## 1. O que vamos construir
+## 🎯 Como Usar Este Tutorial
 
-| Verbo | URI | O que faz | Status |
+Você já sabe HTML, CSS, JavaScript e um pouco de Java. Isso ajuda muito: a lógica é a mesma, só muda a forma de escrever.
+
+- ⌨️ **Digite os exemplos** em vez de copiar e colar. É digitando que se aprende a sintaxe.
+- ▶️ **Execute cada um** e confira o resultado antes de seguir.
+- ✏️ **Faça os exercícios** no fim de cada lição.
+- 🔁 **Siga a ordem**: cada lição usa a anterior.
+
+| Etapa | Lições | Você será capaz de |
+|-------|--------|--------------------|
+| 🌱 **Linguagem** | 1 a 8 | Escrever páginas em PHP |
+| 💾 **Banco de dados** | 9 e 10 | Listar e gravar registros |
+| 🔌 **API** | 11 a 14 | Criar a API da sua entrega N1 |
+
+---
+
+## 📖 Lição 1: O que é PHP?
+
+PHP é uma linguagem que roda **no servidor**. O JavaScript que você conhece roda no navegador.
+
+```
+1. Navegador pede ola.php → 2. Servidor EXECUTA o PHP → 3. Navegador recebe só o resultado
+```
+
+> 💡 **Pense assim:** O JavaScript é o garçom fazendo algo na sua mesa. O PHP é o cozinheiro: você recebe o prato pronto e nunca vê a receita.
+
+| | JavaScript (Web I) | PHP (Web II) |
+|---|---|---|
+| **Onde roda** | No navegador | No servidor |
+| **O usuário vê o código?** | Sim | Não |
+| **Acessa o banco de dados?** | Não diretamente | Sim |
+
+Por isso, senhas e regras importantes ficam no PHP, nunca no JavaScript.
+
+---
+
+## 🧰 Lição 2: Preparando o Ambiente
+
+O **XAMPP** instala de uma vez o PHP, o servidor web (Apache), o banco de dados e o phpMyAdmin.
+
+1. Baixe em [apachefriends.org](https://www.apachefriends.org) uma versão com **PHP 8.2 ou mais recente** e instale.
+2. Abra o **XAMPP Control Panel** e clique em **Start** no **Apache** e no **MySQL**.
+3. Abra `http://localhost` no navegador. Se aparecer a página do XAMPP, está pronto.
+4. Dentro da pasta `htdocs`, crie uma pasta chamada `web2`:
+
+| Sistema | Pasta |
+|---------|-------|
+| **Windows** | `C:\xampp\htdocs\web2` |
+| **macOS** | `/Applications/XAMPP/htdocs/web2` |
+| **Linux** | `/opt/lampp/htdocs/web2` |
+
+5. Abra a pasta `web2` no VS Code.
+
+### Seu primeiro programa
+
+Crie o arquivo `ola.php` na pasta `web2`:
+
+```php
+<?php
+echo 'Olá, mundo!';
+```
+
+Abra **`http://localhost/web2/ola.php`**. Apareceu "Olá, mundo!"? Parabéns, você programou no back-end! 🎉
+
+- `<?php` avisa que dali em diante é código PHP.
+- `echo` escreve na resposta que vai para o navegador.
+- Todo comando termina com **ponto e vírgula**.
+
+> ⚠️ **Não abra o arquivo com dois cliques.** O endereço precisa começar com `http://localhost`. Se começar com `file://`, o PHP não é executado.
+
+### PHP dentro do HTML
+
+Crie `pagina.php`:
+
+```php
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Minha primeira página PHP</title>
+</head>
+<body>
+    <h1>Bem-vindo!</h1>
+    <p>Hoje é <?php echo date('d/m/Y'); ?></p>
+    <p>2 + 3 = <?= 2 + 3 ?></p>
+</body>
+</html>
+```
+
+`<?= ... ?>` é um atalho para `<?php echo ... ?>`. Agora use **Exibir código-fonte** no navegador: o PHP sumiu, ficou só o resultado.
+
+### ✏️ Pratique
+1. Mostre o seu nome em um `<h2>`.
+2. Mostre a hora atual com `date('H:i')`.
+
+---
+
+## 📦 Lição 3: Variáveis
+
+Toda variável começa com **`$`**, e não é preciso declarar o tipo.
+
+```php
+<?php
+$nome = 'Ana';      // texto (string)
+$idade = 20;        // número inteiro (int)
+$altura = 1.65;     // número decimal (float)
+$matriculada = true; // verdadeiro ou falso (bool)
+$telefone = null;   // sem valor
+
+// O ponto junta textos
+echo 'Nome: ' . $nome . '<br>';
+
+// Entre aspas DUPLAS, a variável é substituída pelo valor
+echo "Idade: $idade anos<br>";
+
+// Entre aspas SIMPLES, não é
+echo 'Idade: $idade anos<br>';
+
+// var_dump mostra o tipo e o valor: ótimo para descobrir erros
+var_dump($altura);
+```
+
+**Resultado:**
+```
+Nome: Ana
+Idade: 20 anos
+Idade: $idade anos
+float(1.65)
+```
+
+| | Java | JavaScript | PHP |
 |---|---|---|---|
-| GET | `/api/v1/livros` | Lista | 200 |
-| GET | `/api/v1/livros/{id}` | Detalha | 200, 404 |
-| POST | `/api/v1/livros` 🔒 | Cria | 201, 400, 401, 409, 422 |
-| PUT | `/api/v1/livros/{id}` 🔒 | Substitui por inteiro | 200, 400, 401, 404, 409, 422 |
-| PATCH | `/api/v1/livros/{id}` 🔒 | Altera só o que foi enviado | 200, 400, 401, 404, 409, 422 |
-| DELETE | `/api/v1/livros/{id}` 🔒 | Remove | 204, 401, 404 |
-| GET | `/api/v1/ceps/{cep}` | Consulta o ViaCEP | 200, 404, 502 |
+| **Criar** | `String nome = "Ana";` | `const nome = 'Ana';` | `$nome = 'Ana';` |
+| **Juntar textos** | `a + b` | `a + b` | `$a . $b` |
+| **Mostrar** | `System.out.println(a)` | `console.log(a)` | `echo $a;` |
 
-🔒 exige o cabeçalho `Authorization: Bearer SEU_TOKEN`.
+```php
+// ✅ Ponto junta textos
+echo 'Olá, ' . $nome;
 
-**Requisitos:** PHP 8.3 com `pdo_mysql`, `mbstring` e `curl`; MySQL 8.0.
+// ❌ Mais é só para somar números: aqui dá erro
+echo 'Olá, ' + $nome;
+```
 
-> 💡 **Por que PHP puro antes do Laravel?** Para enxergar o que o framework faz por você: rotas, injeção de dependência, validação e acesso ao banco.
+### ✏️ Pratique
+1. Crie variáveis com nome, preço e quantidade de um produto e mostre: `Caneta: 3 unidades, total R$ 7.50`.
+2. Troque o texto do preço por `number_format($total, 2, ',', '.')` e veja a diferença.
 
 ---
 
-## 2. Estrutura do projeto
+## 🔀 Lição 4: Condições
 
-```
-api-livros/
-├── public/               ← única pasta acessível pela internet
-│   ├── .htaccess
-│   └── index.php         ← toda requisição entra por aqui
-├── src/
-│   ├── Controller/       ← HTTP
-│   ├── Service/          ← regras e validação
-│   ├── Repository/       ← SQL
-│   ├── Database.php
-│   └── HttpException.php
-├── sql/banco.sql
-├── exemplo-front/index.html
-├── config.exemplo.php    ← vai para o GitHub
-├── config.php            ← NÃO vai para o GitHub
-├── Dockerfile
-└── docker-compose.yml
+```php
+<?php
+$nota = 7.5;
+
+if ($nota >= 6) {
+    echo 'Aprovado';
+} elseif ($nota >= 4) {
+    echo 'Recuperação';
+} else {
+    echo 'Reprovado';
+}
+
+echo '<br>';
+
+// == compara só o valor; === compara o valor E o tipo
+var_dump(5 == '5');  // bool(true)
+var_dump(5 === '5'); // bool(false)
+
+// ?? usa o segundo valor quando o primeiro não existe ou é null
+$apelido = null;
+echo $apelido ?? 'Sem apelido';
 ```
 
-```
-Requisição → index.php → Controller → Service → Repository → MySQL
-                          (HTTP)      (regras)    (SQL)
-```
+| Operador | Significado |
+|----------|-------------|
+| `===` / `!==` | Igual / diferente, em valor **e** tipo |
+| `>` `<` `>=` `<=` | Comparações |
+| `&&` | E |
+| `\|\|` | OU |
+| `!` | NÃO |
+| `??` | Valor padrão, se não existir |
 
-Comparando com o Spring Boot:
+> 💡 Como no JavaScript, prefira sempre **`===`**.
 
-| Spring Boot | Neste projeto |
-|---|---|
-| `@RestController` e `@GetMapping` | `LivroController` e a lista `$rotas` |
-| `@Service` | `LivroService` |
-| `JpaRepository` | `LivroRepository` com PDO |
-| `@Valid` | método `validar()` |
-| `@RestControllerAdvice` | `try/catch` do `index.php` |
-| `application.properties` | `config.php` |
+### ✏️ Pratique
+1. Dada uma idade, mostre "Entrada gratuita" para menores de 12 anos ou maiores de 60. Para os demais, mostre "R$ 20,00".
 
 ---
 
-## 3. Banco de dados
+## 🔁 Lição 5: Arrays e Repetição
 
-`sql/banco.sql`
+O array do PHP faz o papel da lista **e** do objeto do JavaScript. É a estrutura mais usada da linguagem.
+
+```php
+<?php
+// Lista simples: as posições começam em 0
+$frutas = ['maçã', 'banana', 'uva'];
+echo $frutas[0] . '<br>'; // maçã
+
+$frutas[] = 'manga';      // adiciona no final
+echo count($frutas) . ' frutas<br>';
+
+// Array associativo: cada valor tem um nome (chave)
+$livro = [
+    'titulo' => 'Dom Casmurro',
+    'ano'    => 1899,
+];
+echo $livro['titulo'] . '<br>';
+
+// Lista de livros: é assim que os dados vêm do banco
+$livros = [
+    ['titulo' => 'Dom Casmurro', 'ano' => 1899],
+    ['titulo' => 'A Hora da Estrela', 'ano' => 1977],
+];
+
+foreach ($livros as $livro) {
+    echo "{$livro['titulo']} foi lançado em {$livro['ano']}<br>";
+}
+```
+
+Leia `foreach ($livros as $livro)` como: **"para cada livro da lista de livros"**.
+
+> ⚠️ Entre aspas duplas, um item de array precisa de **chaves**: `"{$livro['titulo']}"`.
+
+### ✏️ Pratique
+1. Crie uma lista com 3 produtos (nome e preço) e mostre todos em uma `<ul>`.
+2. Use uma variável `$total` para somar os preços dentro do `foreach`.
+
+---
+
+## 🧩 Lição 6: Funções
+
+Uma função guarda um trecho de código com nome, para usar quantas vezes quiser.
+
+```php
+<?php
+function calcularMedia(float $nota1, float $nota2): float
+{
+    return ($nota1 + $nota2) / 2;
+}
+
+function situacao(float $media): string
+{
+    if ($media >= 6) {
+        return 'Aprovado';
+    }
+    return 'Reprovado';
+}
+
+$media = calcularMedia(8, 5);
+echo "Média: $media - " . situacao($media); // Média: 6.5 - Aprovado
+```
+
+- `float $nota1` - O tipo de cada entrada
+- `: float` depois dos parênteses - O tipo do que a função devolve
+- `return` - Devolve o resultado e encerra a função
+
+> ⚠️ **Diferente do JavaScript:** dentro da função, você não enxerga as variáveis de fora. Tudo de que ela precisa deve ser recebido nos parênteses.
+
+### Funções prontas que você vai usar muito
+| Função | O que faz |
+|--------|-----------|
+| `trim($texto)` | Tira os espaços do começo e do fim |
+| `mb_strlen($texto)` | Conta os caracteres, inclusive acentos |
+| `count($lista)` | Conta os itens do array |
+| `is_int($valor)` | Verifica se é um número inteiro |
+| `json_encode($dados)` | Transforma array em JSON |
+| `json_decode($json, true)` | Transforma JSON em array |
+
+### ✏️ Pratique
+1. Crie `calcularDesconto(float $preco, float $percentual): float`.
+2. Crie uma função que receba uma lista de notas e devolva a média.
+
+---
+
+## 📝 Lição 7: Formulários
+
+É aqui que o front-end de Web I encontra o back-end. Crie `formulario.php`:
+
+```php
+<?php
+$nome = '';
+$erro = '';
+
+// Só entra aqui depois que o usuário clica em Enviar
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nome = trim($_POST['nome'] ?? '');
+
+    if ($nome === '') {
+        $erro = 'Digite o seu nome.';
+    }
+}
+?>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulário</title>
+</head>
+<body>
+    <form method="post">
+        <label>Nome: <input type="text" name="nome"></label>
+        <button type="submit">Enviar</button>
+    </form>
+
+    <?php if ($erro !== ''): ?>
+        <p style="color: red"><?= $erro ?></p>
+    <?php elseif ($nome !== ''): ?>
+        <p>Olá, <?= htmlspecialchars($nome) ?>!</p>
+    <?php endif; ?>
+</body>
+</html>
+```
+
+### O que acontece:
+```
+1. Você abre a página          → método GET  → mostra o formulário vazio
+2. Você digita e clica Enviar  → método POST → o PHP lê $_POST['nome']
+```
+
+- **`$_POST`** é um array com os campos enviados. A chave é o **`name`** do `<input>`.
+- **`$_GET`** é igual, mas lê o endereço: em `pagina.php?cidade=Goiânia`, use `$_GET['cidade']`.
+- **`$_SERVER['REQUEST_METHOD']`** diz se a requisição é GET ou POST.
+
+### 🔐 Duas regras de segurança
+```php
+// ✅ SEMPRE valide no PHP, mesmo que o HTML tenha "required"
+if (trim($_POST['nome'] ?? '') === '') { ... }
+
+// ✅ SEMPRE use htmlspecialchars ao mostrar algo que o usuário digitou
+echo htmlspecialchars($nome);
+
+// ❌ NUNCA mostre direto: alguém pode digitar um <script> (ataque XSS)
+echo $nome;
+```
+
+> 🧪 **Experimente:** envie `<b>teste</b>`. Depois retire o `htmlspecialchars`, envie de novo e compare.
+
+### ✏️ Pratique
+1. Acrescente o campo idade e mostre se a pessoa é maior de idade.
+2. Faça uma calculadora com dois números e a operação. O que acontece na divisão por zero?
+
+---
+
+## 🧱 Lição 8: Classes
+
+Você já conhece orientação a objetos do Java. Em PHP é quase igual:
+
+```php
+<?php
+class Livro
+{
+    private string $titulo;
+    private int $estoque;
+
+    public function __construct(string $titulo, int $estoque)
+    {
+        $this->titulo = $titulo;
+        $this->estoque = $estoque;
+    }
+
+    public function emprestar(): void
+    {
+        if ($this->estoque === 0) {
+            throw new Exception('Não há exemplares disponíveis.');
+        }
+        $this->estoque--;
+    }
+
+    public function getEstoque(): int
+    {
+        return $this->estoque;
+    }
+}
+
+$livro = new Livro('Dom Casmurro', 1);
+$livro->emprestar();
+echo 'Estoque: ' . $livro->getEstoque() . '<br>'; // Estoque: 0
+
+try {
+    $livro->emprestar(); // não há mais exemplares
+} catch (Exception $erro) {
+    echo 'Erro: ' . $erro->getMessage();
+}
+```
+
+| Java | PHP |
+|------|-----|
+| `this.titulo` | `$this->titulo` |
+| `livro.emprestar()` | `$livro->emprestar()` |
+| `public Livro(...)` | `public function __construct(...)` |
+| `public int getEstoque()` | `public function getEstoque(): int` |
+
+> 💡 O ponto do Java vira a **seta `->`**, porque em PHP o ponto já serve para juntar textos.
+
+- `throw` avisa que algo deu errado e interrompe o método.
+- `try/catch` captura esse aviso e decide o que fazer.
+
+### ✏️ Pratique
+1. Crie o método `devolver()`, que aumenta o estoque.
+2. Crie a classe `Conta`, com `depositar` e `sacar`. O saque sem saldo deve lançar uma exceção.
+
+---
+
+## 💾 Lição 9: Criando o Banco de Dados
+
+1. Abra **`http://localhost/phpmyadmin`**.
+2. Clique em **Novo**, digite `web2`, escolha `utf8mb4_unicode_ci` e clique em **Criar**.
+3. Com o banco `web2` selecionado, abra a aba **SQL**, cole o código abaixo e clique em **Executar**:
 
 ```sql
--- Importe pelo phpMyAdmin com o banco da disciplina já selecionado.
-
 SET NAMES utf8mb4;
 
 CREATE TABLE autores (
-    id   INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    id   INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(120) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE livros (
-    id        INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    titulo    VARCHAR(200) NOT NULL,
-    ano       SMALLINT NOT NULL,
-    autor_id  INT UNSIGNED NOT NULL,
-    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_livros_autor FOREIGN KEY (autor_id) REFERENCES autores (id),
-    CONSTRAINT uk_livros_titulo_autor UNIQUE (titulo, autor_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    id       INT AUTO_INCREMENT PRIMARY KEY,
+    titulo   VARCHAR(200) NOT NULL,
+    ano      INT NOT NULL,
+    autor_id INT NOT NULL,
+    FOREIGN KEY (autor_id) REFERENCES autores (id)
+) DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO autores (id, nome) VALUES
-    (1, 'Machado de Assis'),
-    (2, 'Clarice Lispector'),
-    (3, 'Cora Coralina');
+INSERT INTO autores (nome) VALUES
+    ('Machado de Assis'),
+    ('Clarice Lispector'),
+    ('Cora Coralina');
 
 INSERT INTO livros (titulo, ano, autor_id) VALUES
     ('Dom Casmurro', 1899, 1),
@@ -121,72 +471,602 @@ INSERT INTO livros (titulo, ano, autor_id) VALUES
     ('A Hora da Estrela', 1977, 2);
 ```
 
-A chave estrangeira impede um livro com autor inexistente. A chave única impede cadastrar o mesmo título duas vezes para o mesmo autor.
+Clique na tabela `livros`: os três livros devem aparecer.
+
+### Entendendo as tabelas:
+```
+autores                      livros
+┌────┬──────────────────┐    ┌────┬───────────────┬──────┬──────────┐
+│ id │ nome             │    │ id │ titulo        │ ano  │ autor_id │
+├────┼──────────────────┤    ├────┼───────────────┼──────┼──────────┤
+│ 1  │ Machado de Assis │◄───│ 1  │ Dom Casmurro  │ 1899 │ 1        │
+└────┴──────────────────┘    └────┴───────────────┴──────┴──────────┘
+```
+
+- `PRIMARY KEY` identifica cada linha, e `AUTO_INCREMENT` gera o número sozinho.
+- `FOREIGN KEY` liga o livro ao autor e impede usar um autor que não existe.
+
+### ✏️ Pratique
+1. Na aba SQL, liste só os livros lançados depois de 1890.
+2. Tente cadastrar um livro com `autor_id` 99 e leia a mensagem de erro.
 
 ---
 
-## 4. Configuração e conexão
+## 🔗 Lição 10: Conectando o PHP ao Banco
 
-`config.exemplo.php`
+O **PDO** é a ferramenta do PHP para conversar com bancos de dados.
+
+### 1. O arquivo de conexão
+
+Crie `conexao.php` na pasta `web2`. Ele será aproveitado pelas outras páginas:
 
 ```php
 <?php
-// Copie este arquivo para config.php e preencha os valores.
-// O config.php está no .gitignore: ele NUNCA vai para o GitHub.
-// No Docker não é preciso copiar: os valores vêm das variáveis de ambiente.
+$pdo = new PDO('mysql:host=localhost;dbname=web2;charset=utf8mb4', 'root', '');
 
-return [
-    'db_host'  => getenv('DB_HOST') ?: 'localhost',
-    'db_nome'  => getenv('DB_NOME') ?: '',
-    'db_user'  => getenv('DB_USER') ?: '',
-    'db_senha' => getenv('DB_SENHA') ?: '',
+// Se um comando SQL falhar, o PHP avisa com uma exceção
+$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    // Exigido em POST, PUT, PATCH e DELETE. Vazio = escrita bloqueada.
-    // Gere um com: php -r "echo bin2hex(random_bytes(32));"
-    'api_token' => getenv('API_TOKEN') ?: '',
+// Cada linha do banco vira um array associativo
+$pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 
-    // Sites que podem chamar a API pelo navegador (CORS).
-    'origens_permitidas' => [
-        'https://georgemendesmarra.eti.br',
-        'http://localhost:5500',
-        'http://127.0.0.1:5500',
-    ],
-];
+// Números do banco chegam como números, e o MySQL prepara as consultas
+$pdo->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
 ```
 
-`src/Database.php`
+No XAMPP, o usuário é `root` e a senha é vazia. Isso só serve para estudar no seu computador.
+
+### 2. Listar e cadastrar
+
+Crie `livros.php`:
 
 ```php
 <?php
-declare(strict_types=1);
+require 'conexao.php';
 
-namespace App;
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $titulo = trim($_POST['titulo'] ?? '');
+    $ano = (int) ($_POST['ano'] ?? 0);
 
-use PDO;
+    if ($titulo !== '' && $ano > 0) {
+        $comando = $pdo->prepare(
+            'INSERT INTO livros (titulo, ano, autor_id) VALUES (:titulo, :ano, 1)'
+        );
+        $comando->execute(['titulo' => $titulo, 'ano' => $ano]);
 
-class Database
+        // Volta para a lista, para o F5 não cadastrar de novo
+        header('Location: livros.php');
+        exit;
+    }
+}
+
+$livros = $pdo->query('SELECT titulo, ano FROM livros ORDER BY titulo')->fetchAll();
+?>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Livros</title>
+</head>
+<body>
+    <h1>Livros</h1>
+    <ul>
+        <?php foreach ($livros as $livro): ?>
+            <li><?= htmlspecialchars($livro['titulo']) ?> (<?= $livro['ano'] ?>)</li>
+        <?php endforeach; ?>
+    </ul>
+
+    <form method="post">
+        <input type="text" name="titulo" placeholder="Título" required>
+        <input type="number" name="ano" placeholder="Ano" required>
+        <button type="submit">Cadastrar</button>
+    </form>
+</body>
+</html>
+```
+
+Abra `http://localhost/web2/livros.php` e cadastre um livro. Depois confira no phpMyAdmin: ele está lá!
+
+### O que há de novo:
+| Código | O que faz |
+|--------|-----------|
+| `require 'conexao.php'` | Inclui o outro arquivo, como se estivesse escrito ali |
+| `query(...)` | Executa um SQL fixo, sem dados do usuário |
+| `fetchAll()` | Devolve todas as linhas em um array |
+| `prepare(...)` | Prepara o SQL, com `:titulo` no lugar do valor |
+| `execute([...])` | Envia os valores e executa |
+| `header('Location: ...')` | Manda o navegador para outra página |
+
+### 🔐 Por que usar prepare?
+```php
+// ❌ NUNCA: o usuário consegue alterar o seu comando SQL
+$pdo->query("SELECT * FROM livros WHERE titulo = '$titulo'");
+
+// ✅ SEMPRE: o valor vai separado do comando
+$comando = $pdo->prepare('SELECT * FROM livros WHERE titulo = :titulo');
+$comando->execute(['titulo' => $titulo]);
+```
+
+O primeiro caso permite o **SQL Injection**, um dos ataques mais conhecidos da web.
+
+### ✏️ Pratique
+1. Mostre também o nome do autor, usando `JOIN`.
+2. Troque o autor fixo por um `<select>` preenchido com os autores do banco.
+
+---
+
+## 🔌 Lição 11: Sua Primeira API
+
+Até aqui, o PHP devolveu **HTML**, que só serve para o navegador. Uma **API** devolve **JSON**, que serve para qualquer sistema: site, aplicativo ou outro servidor.
+
+Crie `api.php` na pasta `web2`:
+
+```php
+<?php
+require 'conexao.php';
+
+header('Content-Type: application/json; charset=utf-8');
+
+$metodo = $_SERVER['REQUEST_METHOD'];
+
+if ($metodo === 'GET') {
+    $livros = $pdo->query('SELECT id, titulo, ano FROM livros ORDER BY titulo')->fetchAll();
+    echo json_encode($livros, JSON_UNESCAPED_UNICODE);
+
+} elseif ($metodo === 'POST') {
+    // O JSON enviado pelo cliente vira um array do PHP
+    $dados = json_decode(file_get_contents('php://input'), true);
+    $titulo = trim($dados['titulo'] ?? '');
+    $ano = (int) ($dados['ano'] ?? 0);
+
+    if ($titulo === '' || $ano <= 0) {
+        http_response_code(422);
+        echo json_encode(['erro' => 'Informe o título e o ano.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+
+    $comando = $pdo->prepare(
+        'INSERT INTO livros (titulo, ano, autor_id) VALUES (:titulo, :ano, 1)'
+    );
+    $comando->execute(['titulo' => $titulo, 'ano' => $ano]);
+
+    http_response_code(201);
+    echo json_encode(['id' => (int) $pdo->lastInsertId()]);
+
+} else {
+    http_response_code(405);
+    echo json_encode(['erro' => 'Método não permitido.'], JSON_UNESCAPED_UNICODE);
+}
+```
+
+Abra `http://localhost/web2/api.php`: os mesmos livros, agora em JSON.
+
+### Testando o cadastro no Postman
+
+O navegador só faz GET pelo endereço. Para o POST, use o [Postman](https://www.postman.com):
+
+1. Escolha o método **POST** e o endereço `http://localhost/web2/api.php`.
+2. Em **Body**, marque **raw** e escolha **JSON**.
+3. Digite e clique em **Send**:
+
+```json
+{"titulo": "Quincas Borba", "ano": 1891}
+```
+
+A resposta deve ter o status **201**. Envie agora um título vazio: o status deve ser **422**.
+
+### O que há de novo:
+| Código | O que faz |
+|--------|-----------|
+| `header('Content-Type: application/json...')` | Avisa que a resposta é JSON |
+| `file_get_contents('php://input')` | Lê o corpo da requisição. O `$_POST` não funciona com JSON |
+| `http_response_code(201)` | Define o código de status |
+| `exit` | Encerra o programa ali mesmo |
+
+### ✏️ Pratique
+1. Faça `api.php?id=1` devolver só aquele livro, ou o status 404.
+2. Aceite o método DELETE com `api.php?id=1`.
+
+---
+
+## 🏢 Lição 12: Organizando em Camadas
+
+O `api.php` funciona, mas mistura tudo: requisição, regras e SQL. Com mais tabelas, ele ficaria enorme. A solução é **dividir as responsabilidades**:
+
+```
+Requisição → Controller → Service → Repository → MySQL
+```
+
+| Camada | Pergunta que responde | No restaurante |
+|--------|-----------------------|----------------|
+| **Controller** | O que o cliente pediu? | Garçom |
+| **Service** | Isso é permitido? Os dados estão certos? | Chef |
+| **Repository** | Como buscar ou gravar no banco? | Responsável pela despensa |
+
+### Instalando o projeto pronto
+
+1. Copie a pasta **`api-livros`** para dentro de `htdocs`, ao lado de `web2`.
+2. Copie `config.exemplo.php` com o nome **`config.php`**.
+3. No `config.php`, troque a última parte da linha do token, para ficar assim:
+
+```php
+'api_token' => getenv('API_TOKEN') ?: 'aula123',
+```
+
+4. Abra `http://localhost/api-livros/public/api/v1/livros`.
+
+Ele usa o mesmo banco `web2` da lição 9.
+
+### As pastas:
+```
+api-livros/
+├── public/               ← a única pasta que a internet pode acessar
+│   ├── .htaccess         ← manda todos os endereços para o index.php
+│   ├── index.php         ← a porta de entrada
+│   └── livros.html       ← página de exemplo
+├── src/
+│   ├── funcoes.php           ← funções de apoio
+│   ├── ApiException.php      ← erro com código HTTP
+│   ├── LivroController.php
+│   ├── LivroService.php
+│   ├── LivroRepository.php
+│   └── CepService.php
+├── sql/banco.sql
+├── config.exemplo.php    ← vai para o GitHub
+└── config.php            ← NÃO vai para o GitHub
+```
+
+Agora vamos ler o código **de baixo para cima**, do banco até a requisição.
+
+### 1. Repository: só SQL
+
+É o mesmo `prepare` e `execute` da lição 10, agora dentro de uma classe.
+
+```php
+<?php
+// REPOSITORY: a única classe que conhece SQL.
+class LivroRepository
 {
-    public static function conectar(array $config): PDO
-    {
-        $dsn = "mysql:host={$config['db_host']};dbname={$config['db_nome']};charset=utf8mb4";
+    private PDO $pdo;
 
-        return new PDO($dsn, $config['db_user'], $config['db_senha'], [
-            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES   => false,
-        ]);
+    public function __construct(PDO $pdo)
+    {
+        $this->pdo = $pdo;
+    }
+
+    public function listar(): array
+    {
+        $sql = 'SELECT livros.id, livros.titulo, livros.ano, livros.autor_id, autores.nome AS autor
+                FROM livros
+                JOIN autores ON autores.id = livros.autor_id
+                ORDER BY livros.titulo
+                LIMIT 100';
+        return $this->pdo->query($sql)->fetchAll();
+    }
+
+    public function buscar(int $id): ?array
+    {
+        $comando = $this->pdo->prepare(
+            'SELECT livros.id, livros.titulo, livros.ano, livros.autor_id, autores.nome AS autor
+             FROM livros
+             JOIN autores ON autores.id = livros.autor_id
+             WHERE livros.id = :id'
+        );
+        $comando->execute(['id' => $id]);
+
+        // fetch() devolve false quando não encontra nada
+        $livro = $comando->fetch();
+        return $livro === false ? null : $livro;
+    }
+
+    public function inserir(string $titulo, int $ano, int $autorId): int
+    {
+        $comando = $this->pdo->prepare(
+            'INSERT INTO livros (titulo, ano, autor_id) VALUES (:titulo, :ano, :autor_id)'
+        );
+        $comando->execute(['titulo' => $titulo, 'ano' => $ano, 'autor_id' => $autorId]);
+        return (int) $this->pdo->lastInsertId();
+    }
+
+    public function atualizar(int $id, string $titulo, int $ano, int $autorId): void
+    {
+        $comando = $this->pdo->prepare(
+            'UPDATE livros SET titulo = :titulo, ano = :ano, autor_id = :autor_id WHERE id = :id'
+        );
+        $comando->execute(['titulo' => $titulo, 'ano' => $ano, 'autor_id' => $autorId, 'id' => $id]);
+    }
+
+    public function excluir(int $id): void
+    {
+        $comando = $this->pdo->prepare('DELETE FROM livros WHERE id = :id');
+        $comando->execute(['id' => $id]);
+    }
+
+    public function autorExiste(int $autorId): bool
+    {
+        $comando = $this->pdo->prepare('SELECT id FROM autores WHERE id = :id');
+        $comando->execute(['id' => $autorId]);
+        return $comando->fetch() !== false;
     }
 }
 ```
 
-- `ERRMODE_EXCEPTION`: erro de SQL vira exceção, em vez de passar despercebido.
-- `EMULATE_PREPARES => false`: o próprio MySQL prepara a consulta, e números voltam como números no JSON.
+> 💡 O `?` em `?array` significa "um array **ou** null".
 
----
+### 2. Service: validação e regras
 
-## 5. Ponto de entrada e rotas
+Repare que não existe SQL aqui. Quando algo está errado, ele lança uma `ApiException` com o código HTTP.
 
-`public/.htaccess`
+```php
+<?php
+// SERVICE: valida os dados e aplica as regras. Não conhece SQL.
+class LivroService
+{
+    private LivroRepository $repository;
+
+    public function __construct(LivroRepository $repository)
+    {
+        $this->repository = $repository;
+    }
+
+    public function listar(): array
+    {
+        return $this->repository->listar();
+    }
+
+    public function buscar(int $id): array
+    {
+        $livro = $this->repository->buscar($id);
+
+        if ($livro === null) {
+            throw new ApiException(404, 'Livro não encontrado.');
+        }
+        return $livro;
+    }
+
+    public function criar(array $dados): array
+    {
+        $this->validar($dados);
+        $id = $this->repository->inserir(trim($dados['titulo']), $dados['ano'], $dados['autor_id']);
+        return $this->buscar($id);
+    }
+
+    public function atualizar(int $id, array $dados): array
+    {
+        $this->buscar($id); // se não existir, para aqui com 404
+        $this->validar($dados);
+        $this->repository->atualizar($id, trim($dados['titulo']), $dados['ano'], $dados['autor_id']);
+        return $this->buscar($id);
+    }
+
+    public function excluir(int $id): void
+    {
+        $this->buscar($id);
+        $this->repository->excluir($id);
+    }
+
+    private function validar(array $dados): void
+    {
+        $titulo = $dados['titulo'] ?? null;
+        $ano = $dados['ano'] ?? null;
+        $autorId = $dados['autor_id'] ?? null;
+        $erros = [];
+
+        if (!is_string($titulo) || trim($titulo) === '' || mb_strlen(trim($titulo)) > 200) {
+            $erros['titulo'] = 'Obrigatório, com até 200 caracteres.';
+        }
+        if (!is_int($ano) || $ano < 1000 || $ano > (int) date('Y')) {
+            $erros['ano'] = 'Deve ser um número entre 1000 e o ano atual.';
+        }
+        if (!is_int($autorId) || !$this->repository->autorExiste($autorId)) {
+            $erros['autor_id'] = 'Deve ser o id de um autor cadastrado.';
+        }
+
+        if (count($erros) > 0) {
+            throw new ApiException(422, 'Dados inválidos.', $erros);
+        }
+    }
+}
+```
+
+`src/ApiException.php`, a nossa exceção. O `extends` funciona como no Java:
+
+```php
+<?php
+// Um erro que sabe qual código HTTP deve ser devolvido ao cliente.
+class ApiException extends Exception
+{
+    public int $status;
+    public array $detalhes;
+
+    public function __construct(int $status, string $mensagem, array $detalhes = [])
+    {
+        parent::__construct($mensagem);
+        $this->status = $status;
+        $this->detalhes = $detalhes;
+    }
+}
+```
+
+### 3. Controller: a requisição
+
+Ele só olha o método e o id e chama o Service:
+
+```php
+<?php
+// CONTROLLER: entende a requisição HTTP e escolhe o que fazer.
+class LivroController
+{
+    private LivroService $service;
+
+    public function __construct(LivroService $service)
+    {
+        $this->service = $service;
+    }
+
+    // $id é null em /livros e um número em /livros/42
+    public function atender(string $metodo, ?int $id): void
+    {
+        if ($metodo === 'GET' && $id === null) {
+            responder(200, $this->service->listar());
+
+        } elseif ($metodo === 'GET') {
+            responder(200, $this->service->buscar($id));
+
+        } elseif ($metodo === 'POST' && $id === null) {
+            responder(201, $this->service->criar(lerJson()));
+
+        } elseif ($metodo === 'PUT' && $id !== null) {
+            responder(200, $this->service->atualizar($id, lerJson()));
+
+        } elseif ($metodo === 'DELETE' && $id !== null) {
+            $this->service->excluir($id);
+            responder(204);
+
+        } else {
+            throw new ApiException(405, 'Método não permitido.');
+        }
+    }
+}
+```
+
+### 4. Funções de apoio
+
+```php
+<?php
+function conectar(array $config): PDO
+{
+    $endereco = "mysql:host={$config['db_host']};dbname={$config['db_nome']};charset=utf8mb4";
+
+    $pdo = new PDO($endereco, $config['db_user'], $config['db_senha']);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+    $pdo->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
+    return $pdo;
+}
+
+// Envia a resposta em JSON com o código de status
+function responder(int $status, ?array $dados = null): void
+{
+    http_response_code($status);
+
+    if ($dados !== null) {
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($dados, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    }
+}
+
+// Lê o JSON enviado pelo cliente
+function lerJson(): array
+{
+    $dados = json_decode(file_get_contents('php://input'), true);
+
+    if (!is_array($dados)) {
+        throw new ApiException(400, 'Envie os dados em formato JSON.');
+    }
+    return $dados;
+}
+
+// Confere o cabeçalho  Authorization: Bearer SEU_TOKEN
+function exigirToken(string $tokenCorreto): void
+{
+    $recebido = $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
+
+    if ($tokenCorreto === '' || !hash_equals("Bearer $tokenCorreto", $recebido)) {
+        throw new ApiException(401, 'Token ausente ou inválido.');
+    }
+}
+```
+
+### 5. index.php: a porta de entrada
+
+Toda requisição passa por este arquivo. Siga os comentários numerados:
+
+```php
+<?php
+// Toda requisição da API começa aqui.
+
+// O erro detalhado vai para o log, nunca para a tela do usuário
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+
+// __DIR__ é a pasta deste arquivo (public)
+require __DIR__ . '/../src/ApiException.php';
+require __DIR__ . '/../src/funcoes.php';
+require __DIR__ . '/../src/LivroRepository.php';
+require __DIR__ . '/../src/LivroService.php';
+require __DIR__ . '/../src/LivroController.php';
+require __DIR__ . '/../src/CepService.php';
+
+try {
+    // 1. Carrega as configurações
+    $arquivo = __DIR__ . '/../config.php';
+    if (!file_exists($arquivo)) {
+        $arquivo = __DIR__ . '/../config.exemplo.php';
+    }
+    $config = require $arquivo;
+
+    // 2. CORS: libera os sites autorizados a usar a API pelo navegador
+    $origem = $_SERVER['HTTP_ORIGIN'] ?? '';
+    if (in_array($origem, $config['origens_permitidas'], true)) {
+        header("Access-Control-Allow-Origin: $origem");
+        header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE');
+        header('Access-Control-Allow-Headers: Content-Type, Authorization');
+    }
+
+    $metodo = $_SERVER['REQUEST_METHOD'];
+    if ($metodo === 'OPTIONS') { // pergunta que o navegador faz antes do POST
+        responder(204);
+        exit;
+    }
+
+    // 3. Descobre o que foi pedido: /api/v1/livros/42 -> recurso "livros", id "42"
+    $caminho = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+    $pedacos = explode('/api/v1/', $caminho);
+    $partes = explode('/', trim($pedacos[1] ?? '', '/'));
+    $recurso = $partes[0];
+    $id = $partes[1] ?? null;
+
+    if (count($partes) > 2 || ($id !== null && !ctype_digit($id))) {
+        throw new ApiException(404, 'Endereço não encontrado.');
+    }
+
+    // 4. Só quem tem o token pode cadastrar, alterar ou excluir
+    if ($metodo !== 'GET') {
+        exigirToken($config['api_token']);
+    }
+
+    // 5. Chama quem sabe resolver o pedido
+    if ($recurso === 'livros') {
+        $repository = new LivroRepository(conectar($config));
+        $service = new LivroService($repository);
+        $controller = new LivroController($service);
+        $controller->atender($metodo, $id === null ? null : (int) $id);
+
+    } elseif ($recurso === 'ceps' && $metodo === 'GET' && $id !== null && strlen($id) === 8) {
+        $cepService = new CepService();
+        responder(200, $cepService->buscar($id));
+
+    } else {
+        throw new ApiException(404, 'Endereço não encontrado.');
+    }
+
+} catch (ApiException $erro) {
+    // Erros previstos: o cliente recebe a explicação
+    $resposta = ['status' => $erro->status, 'erro' => $erro->getMessage()];
+    if (count($erro->detalhes) > 0) {
+        $resposta['detalhes'] = $erro->detalhes;
+    }
+    responder($erro->status, $resposta);
+
+} catch (Throwable $erro) {
+    // Erros inesperados: o detalhe vai só para o log
+    error_log((string) $erro);
+    responder(500, ['status' => 500, 'erro' => 'Erro interno do servidor.']);
+}
+```
+
+O `.htaccess` é o que permite usar `/api/v1/livros` sem existir uma pasta com esse nome:
 
 ```apache
 Require all granted
@@ -202,709 +1082,231 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^ index.php [L]
 ```
 
-`src/HttpException.php`
-
-```php
-<?php
-declare(strict_types=1);
-
-namespace App;
-
-use RuntimeException;
-
-/** Erro que vira uma resposta HTTP com status e mensagem para o cliente. */
-class HttpException extends RuntimeException
-{
-    public function __construct(
-        public readonly int $status,
-        string $mensagem,
-        public readonly array $detalhes = [],
-    ) {
-        parent::__construct($mensagem);
-    }
-}
+### Acompanhe uma requisição: `GET /api/v1/livros/1`
+```
+1. .htaccess        manda para o index.php
+2. index.php        recurso = "livros", id = 1
+3. LivroController  é GET com id → chama buscar(1)
+4. LivroService     pede o livro 1 e, se não existir, lança o erro 404
+5. LivroRepository  SELECT ... WHERE livros.id = :id
+6. responder()      devolve o JSON com status 200
 ```
 
-`public/index.php`
-
-```php
-<?php
-declare(strict_types=1);
-
-use App\Controller\CepController;
-use App\Controller\LivroController;
-use App\Database;
-use App\HttpException;
-use App\Repository\LivroRepository;
-use App\Service\LivroService;
-
-// Em produção, o erro vai para o log, nunca para a tela do usuário.
-ini_set('display_errors', '0');
-ini_set('log_errors', '1');
-
-$raiz = dirname(__DIR__);
-
-// App\Service\LivroService  ->  src/Service/LivroService.php
-spl_autoload_register(function (string $classe) use ($raiz): void {
-    $arquivo = $raiz . '/src/' . str_replace(['App\\', '\\'], ['', '/'], $classe) . '.php';
-    if (is_file($arquivo)) {
-        require $arquivo;
-    }
-});
-
-function responder(int $status, mixed $dados = null): void
-{
-    http_response_code($status);
-    if ($dados !== null) {
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode($dados, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
-    }
-}
-
-function lerJson(): array
-{
-    $dados = json_decode(file_get_contents('php://input'), true);
-    if (!is_array($dados)) {
-        throw new HttpException(400, 'O corpo da requisição deve ser um objeto JSON válido.');
-    }
-    return $dados;
-}
-
-function exigirToken(string $esperado): void
-{
-    $cabecalho = $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
-    if ($esperado === '' || !hash_equals('Bearer ' . $esperado, $cabecalho)) {
-        header('WWW-Authenticate: Bearer');
-        throw new HttpException(401, 'Token ausente ou inválido.');
-    }
-}
-
-try {
-    $config = require is_file("$raiz/config.php") ? "$raiz/config.php" : "$raiz/config.exemplo.php";
-
-    // --- CORS ---
-    $origem = $_SERVER['HTTP_ORIGIN'] ?? '';
-    header('Vary: Origin');
-    if (in_array($origem, $config['origens_permitidas'], true)) {
-        header("Access-Control-Allow-Origin: $origem");
-        header('Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE');
-        header('Access-Control-Allow-Headers: Content-Type, Authorization');
-    }
-
-    $metodo = $_SERVER['REQUEST_METHOD'];
-    if ($metodo === 'OPTIONS') {
-        responder(204);
-        exit;
-    }
-    if (in_array($metodo, ['POST', 'PUT', 'PATCH', 'DELETE'], true)) {
-        exigirToken($config['api_token']);
-    }
-
-    // --- Montagem das camadas: Controller -> Service -> Repository ---
-    // As funções só criam os objetos quando a rota realmente é usada.
-    $livros = fn () => new LivroController(
-        new LivroService(new LivroRepository(Database::conectar($config)))
-    );
-    $ceps = fn () => new CepController();
-
-    // --- Rotas: [final do caminho, [verbo => ação]] ---
-    // Sem ^ no início, a API funciona na raiz ou em uma pasta (/ana_silva/public/api/v1/livros).
-    $rotas = [
-        ['#/api/v1/livros$#', [
-            'GET'  => fn () => $livros()->listar(),
-            'POST' => fn () => $livros()->criar(lerJson()),
-        ]],
-        ['#/api/v1/livros/(\d{1,9})$#', [
-            'GET'    => fn ($id) => $livros()->buscar((int) $id),
-            'PUT'    => fn ($id) => $livros()->substituir((int) $id, lerJson()),
-            'PATCH'  => fn ($id) => $livros()->alterar((int) $id, lerJson()),
-            'DELETE' => fn ($id) => $livros()->excluir((int) $id),
-        ]],
-        ['#/api/v1/ceps/(\d{8})$#', [
-            'GET' => fn ($cep) => $ceps()->buscar($cep),
-        ]],
-    ];
-
-    $caminho = rtrim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/', '/');
-
-    foreach ($rotas as [$padrao, $acoes]) {
-        if (!preg_match($padrao, $caminho, $partes)) {
-            continue;
-        }
-        if (!isset($acoes[$metodo])) {
-            header('Allow: ' . implode(', ', array_keys($acoes)));
-            throw new HttpException(405, 'Método não permitido para este recurso.');
-        }
-        [$status, $dados] = $acoes[$metodo](...array_slice($partes, 1));
-        responder($status, $dados);
-        exit;
-    }
-
-    throw new HttpException(404, 'Rota não encontrada.');
-} catch (HttpException $e) {
-    $corpo = ['status' => $e->status, 'erro' => $e->getMessage()];
-    if ($e->detalhes !== []) {
-        $corpo['detalhes'] = $e->detalhes;
-    }
-    responder($e->status, $corpo);
-} catch (Throwable $e) {
-    error_log((string) $e);
-    responder(500, ['status' => 500, 'erro' => 'Erro interno do servidor.']);
-}
-```
-
-Repare em três decisões:
-
-1. **O erro 500 não mostra detalhes.** A mensagem real vai para o log. Exibi-la revelaria nomes de tabelas e caminhos do servidor.
-2. **`hash_equals`** compara o token em tempo constante, o que dificulta descobri-lo por tentativa.
-3. **CORS não é autenticação.** Ele só orienta o navegador; Postman e `curl` o ignoram. Quem protege a escrita é o token.
+### ✏️ Pratique
+1. Escreva, no mesmo formato, o caminho de `DELETE /api/v1/livros/99`.
+2. Em qual arquivo você mexeria para: (a) limitar o título a 100 caracteres, (b) ordenar por ano, (c) aceitar o método PATCH?
 
 ---
 
-## 6. Camada Repository
+## 🧪 Lição 13: Testando a API no Postman
 
-`src/Repository/LivroRepository.php`
+Endereço base: `http://localhost/api-livros/public/api/v1`
 
-```php
-<?php
-declare(strict_types=1);
+| Método | Endereço | O que faz | Status |
+|--------|----------|-----------|--------|
+| GET | `/livros` | Lista | 200 |
+| GET | `/livros/1` | Busca um | 200 ou 404 |
+| POST | `/livros` 🔒 | Cadastra | 201 ou 422 |
+| PUT | `/livros/1` 🔒 | Altera | 200, 404 ou 422 |
+| DELETE | `/livros/1` 🔒 | Exclui | 204 ou 404 |
 
-namespace App\Repository;
+🔒 Precisa do **token**: na aba **Authorization**, escolha **Bearer Token** e digite `aula123`.
 
-use PDO;
-
-/** Única camada que conhece SQL. */
-class LivroRepository
-{
-    private const SELECT = 'SELECT l.id, l.titulo, l.ano, l.autor_id, a.nome AS autor
-                            FROM livros l JOIN autores a ON a.id = l.autor_id';
-
-    public function __construct(private PDO $pdo)
-    {
-    }
-
-    public function listar(): array
-    {
-        return $this->pdo->query(self::SELECT . ' ORDER BY l.titulo LIMIT 100')->fetchAll();
-    }
-
-    public function buscar(int $id): ?array
-    {
-        $stmt = $this->pdo->prepare(self::SELECT . ' WHERE l.id = :id');
-        $stmt->execute(['id' => $id]);
-        return $stmt->fetch() ?: null;
-    }
-
-    public function autorExiste(int $autorId): bool
-    {
-        $stmt = $this->pdo->prepare('SELECT 1 FROM autores WHERE id = :id');
-        $stmt->execute(['id' => $autorId]);
-        return (bool) $stmt->fetchColumn();
-    }
-
-    public function inserir(array $livro): int
-    {
-        $stmt = $this->pdo->prepare(
-            'INSERT INTO livros (titulo, ano, autor_id) VALUES (:titulo, :ano, :autor_id)'
-        );
-        $stmt->execute($livro);
-        return (int) $this->pdo->lastInsertId();
-    }
-
-    public function atualizar(int $id, array $livro): void
-    {
-        $stmt = $this->pdo->prepare(
-            'UPDATE livros SET titulo = :titulo, ano = :ano, autor_id = :autor_id WHERE id = :id'
-        );
-        $stmt->execute($livro + ['id' => $id]);
-    }
-
-    public function excluir(int $id): void
-    {
-        $stmt = $this->pdo->prepare('DELETE FROM livros WHERE id = :id');
-        $stmt->execute(['id' => $id]);
-    }
-}
-```
-
-> ⚠️ **Nunca monte SQL juntando texto do usuário**, como em `"WHERE id = $id"`. Isso abre a porta para SQL Injection. Use sempre `prepare()` com parâmetros.
-
----
-
-## 7. Camada Service
-
-`src/Service/LivroService.php`
-
-```php
-<?php
-declare(strict_types=1);
-
-namespace App\Service;
-
-use App\HttpException;
-use App\Repository\LivroRepository;
-use PDOException;
-
-/** Regras de negócio e validação. Não conhece SQL nem HTTP de entrada. */
-class LivroService
-{
-    private const CAMPOS = ['titulo', 'ano', 'autor_id'];
-
-    public function __construct(private LivroRepository $repositorio)
-    {
-    }
-
-    public function listar(): array
-    {
-        return $this->repositorio->listar();
-    }
-
-    public function buscar(int $id): array
-    {
-        return $this->repositorio->buscar($id)
-            ?? throw new HttpException(404, "Livro $id não encontrado.");
-    }
-
-    public function criar(array $dados): array
-    {
-        $livro = $this->validar($dados);
-        $id = $this->gravar(fn () => $this->repositorio->inserir($livro));
-        return $this->buscar($id);
-    }
-
-    public function substituir(int $id, array $dados): array
-    {
-        $this->buscar($id);
-        $livro = $this->validar($dados);
-        $this->gravar(fn () => $this->repositorio->atualizar($id, $livro));
-        return $this->buscar($id);
-    }
-
-    /** PATCH: o que não foi enviado continua com o valor atual. */
-    public function alterar(int $id, array $dados): array
-    {
-        return $this->substituir($id, array_merge($this->buscar($id), $dados));
-    }
-
-    public function excluir(int $id): void
-    {
-        $this->buscar($id);
-        $this->repositorio->excluir($id);
-    }
-
-    private function validar(array $dados): array
-    {
-        $erros = [];
-        $titulo = is_string($dados['titulo'] ?? null) ? trim($dados['titulo']) : '';
-        $ano = $dados['ano'] ?? null;
-        $autorId = $dados['autor_id'] ?? null;
-
-        if ($titulo === '' || mb_strlen($titulo) > 200) {
-            $erros['titulo'] = 'Obrigatório, com até 200 caracteres.';
-        }
-        if (!is_int($ano) || $ano < 1000 || $ano > (int) date('Y') + 1) {
-            $erros['ano'] = 'Deve ser um número inteiro entre 1000 e o próximo ano.';
-        }
-        if (!is_int($autorId) || !$this->repositorio->autorExiste($autorId)) {
-            $erros['autor_id'] = 'Deve ser o id de um autor cadastrado.';
-        }
-        if ($erros !== []) {
-            throw new HttpException(422, 'Dados inválidos.', $erros);
-        }
-
-        return array_combine(self::CAMPOS, [$titulo, $ano, $autorId]);
-    }
-
-    /** Traduz a violação de chave única do MySQL (erro 1062) em 409 Conflict. */
-    private function gravar(callable $acao): mixed
-    {
-        try {
-            return $acao();
-        } catch (PDOException $e) {
-            if (($e->errorInfo[1] ?? null) === 1062) {
-                throw new HttpException(409, 'Este autor já tem um livro com esse título.');
-            }
-            throw $e;
-        }
-    }
-}
-```
-
-**PUT ou PATCH?** O PUT recebe o livro completo, e a falta de um campo gera 422. O PATCH completa o que faltou com os valores atuais.
-
----
-
-## 8. Camada Controller
-
-`src/Controller/LivroController.php`
-
-```php
-<?php
-declare(strict_types=1);
-
-namespace App\Controller;
-
-use App\Service\LivroService;
-
-/** Recebe a requisição, chama o service e devolve [status, dados]. */
-class LivroController
-{
-    public function __construct(private LivroService $service)
-    {
-    }
-
-    public function listar(): array
-    {
-        return [200, $this->service->listar()];
-    }
-
-    public function buscar(int $id): array
-    {
-        return [200, $this->service->buscar($id)];
-    }
-
-    public function criar(array $dados): array
-    {
-        $livro = $this->service->criar($dados);
-        $caminho = rtrim((string) parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
-        header("Location: $caminho/{$livro['id']}");
-        return [201, $livro];
-    }
-
-    public function substituir(int $id, array $dados): array
-    {
-        return [200, $this->service->substituir($id, $dados)];
-    }
-
-    public function alterar(int $id, array $dados): array
-    {
-        return [200, $this->service->alterar($id, $dados)];
-    }
-
-    public function excluir(int $id): array
-    {
-        $this->service->excluir($id);
-        return [204, null];
-    }
-}
-```
-
-`src/Controller/CepController.php` — consumo de um serviço externo:
-
-```php
-<?php
-declare(strict_types=1);
-
-namespace App\Controller;
-
-use App\HttpException;
-
-/** Consome um WebService externo (ViaCEP) a partir do back-end. */
-class CepController
-{
-    public function buscar(string $cep): array
-    {
-        $curl = curl_init("https://viacep.com.br/ws/$cep/json/");
-        curl_setopt_array($curl, [
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_CONNECTTIMEOUT => 3,
-            CURLOPT_TIMEOUT        => 5,
-        ]);
-        $resposta = curl_exec($curl);
-        $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
-
-        $dados = is_string($resposta) ? json_decode($resposta, true) : null;
-        if ($status !== 200 || !is_array($dados)) {
-            throw new HttpException(502, 'O serviço de CEP não respondeu corretamente.');
-        }
-        if (isset($dados['erro'])) {
-            throw new HttpException(404, "CEP $cep não encontrado.");
-        }
-
-        return [200, [
-            'cep'    => $dados['cep'] ?? $cep,
-            'rua'    => $dados['logradouro'] ?? '',
-            'bairro' => $dados['bairro'] ?? '',
-            'cidade' => $dados['localidade'] ?? '',
-            'uf'     => $dados['uf'] ?? '',
-        ]];
-    }
-}
-```
-
-Os **tempos limite** importam: sem eles, se o ViaCEP travar, a sua API trava junto.
-
----
-
-## 9. Rodando no computador
-
-### Opção A — Docker (recomendada)
-
-```bash
-docker compose up -d --build
-```
-
-A API fica em `http://localhost:8080/api/v1/livros`, e o token local é `token-local`. Se alterar o código PHP, rode o comando de novo.
-
-Para apagar tudo, **inclusive os dados do banco**, e recomeçar:
-
-```bash
-docker compose down -v
-```
-
-`Dockerfile`
-
-```dockerfile
-FROM php:8.3-apache
-
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends libxml2-dev \
-    && docker-php-ext-install pdo_mysql soap \
-    && a2enmod rewrite \
-    && rm -rf /var/lib/apt/lists/*
-
-# O Apache passa a servir só a pasta public/
-RUN sed -ri 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf
-
-COPY . /var/www/html
-```
-
-`docker-compose.yml`
-
-```yaml
-# Senhas apenas para desenvolvimento no computador do aluno.
-services:
-  api:
-    build: .
-    ports:
-      - "8080:80"
-    environment:
-      DB_HOST: banco
-      DB_NOME: web2
-      DB_USER: web2
-      DB_SENHA: senha-local
-      API_TOKEN: token-local
-    depends_on:
-      banco:
-        condition: service_healthy
-
-  banco:
-    image: mysql:8.0
-    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
-    environment:
-      MYSQL_DATABASE: web2
-      MYSQL_USER: web2
-      MYSQL_PASSWORD: senha-local
-      MYSQL_ROOT_PASSWORD: root-local
-    volumes:
-      - dados:/var/lib/mysql
-      - ./sql/banco.sql:/docker-entrypoint-initdb.d/banco.sql:ro
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uweb2", "-psenha-local"]
-      interval: 5s
-      timeout: 3s
-      retries: 20
-
-volumes:
-  dados:
-```
-
-### Opção B — PHP e MySQL instalados
-
-1. Crie um banco e importe `sql/banco.sql`.
-2. Copie `config.exemplo.php` para `config.php` e preencha.
-3. Rode:
-
-```bash
-php -S localhost:8080 -t public public/index.php
-```
-
-Esse servidor é só para desenvolvimento.
-
----
-
-## 10. Testando a API
-
-No Postman ou no terminal (no Windows, prefira o Postman ou o Git Bash):
-
-```bash
-# Listar
-curl http://localhost:8080/api/v1/livros
-
-# Criar
-curl -i -X POST http://localhost:8080/api/v1/livros \
-  -H "Authorization: Bearer token-local" \
-  -H "Content-Type: application/json" \
-  -d '{"titulo":"Laços de Família","ano":1960,"autor_id":2}'
-
-# Alterar só o ano
-curl -X PATCH http://localhost:8080/api/v1/livros/4 \
-  -H "Authorization: Bearer token-local" \
-  -H "Content-Type: application/json" \
-  -d '{"ano":1961}'
-
-# Excluir
-curl -i -X DELETE http://localhost:8080/api/v1/livros/4 \
-  -H "Authorization: Bearer token-local"
-```
-
-Exemplo de erro de validação (422):
-
+Corpo para o POST e o PUT:
 ```json
-{
-  "status": 422,
-  "erro": "Dados inválidos.",
-  "detalhes": {
-    "titulo": "Obrigatório, com até 200 caracteres.",
-    "autor_id": "Deve ser o id de um autor cadastrado."
-  }
-}
+{"titulo": "Laços de Família", "ano": 1960, "autor_id": 2}
 ```
 
-Teste também o que deve **falhar**: sem token (401), id inexistente (404), livro repetido (409) e JSON quebrado (400).
+### Teste também os erros:
+```
+☐ GET /livros/999                          → 404
+☐ POST sem token                           → 401
+☐ POST com {"titulo": ""}                  → 422, com a lista de problemas
+☐ POST com um texto que não é JSON         → 400
+☐ DELETE /livros, sem id                   → 405
+```
+
+> 💡 Uma boa API não é a que nunca dá erro. É a que **explica** o erro.
 
 ---
 
-## 11. Consumindo no front-end
+## 🌍 Lição 14: Front-End e Serviços Externos
 
-`exemplo-front/index.html`
+*(Conteúdo do encontro 9, para a entrega N2.)*
+
+### 1. O front-end consumindo a API
+
+Abra `http://localhost/api-livros/public/livros.html`:
 
 ```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Livros</title>
+    <meta charset="UTF-8">
+    <title>Livros</title>
 </head>
 <body>
-  <h1>Livros</h1>
-  <ul id="lista"></ul>
-  <p id="aviso" role="status"></p>
+    <h1>Livros</h1>
+    <ul id="lista"></ul>
 
-  <script>
-    // Ao publicar, troque pelo endereço do seu subdomínio.
-    const API = 'http://localhost:8080/api/v1';
+    <script>
+        async function carregar() {
+            const resposta = await fetch('api/v1/livros');
+            const livros = await resposta.json();
 
-    async function carregar() {
-      const aviso = document.getElementById('aviso');
-      try {
-        const resposta = await fetch(`${API}/livros`);
-        if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
-        const livros = await resposta.json();
-
-        for (const livro of livros) {
-          const item = document.createElement('li');
-          // textContent (e não innerHTML) evita ataque XSS.
-          item.textContent = `${livro.titulo} (${livro.ano}), de ${livro.autor}`;
-          document.getElementById('lista').append(item);
+            for (const livro of livros) {
+                const item = document.createElement('li');
+                item.textContent = `${livro.titulo} (${livro.ano}), de ${livro.autor}`;
+                document.getElementById('lista').append(item);
+            }
         }
-      } catch (erro) {
-        aviso.textContent = 'Não foi possível carregar os livros.';
-        console.error(erro);
-      }
-    }
-    carregar();
-  </script>
+        carregar();
+    </script>
 </body>
 </html>
 ```
 
-Abra com o **Live Server** do VS Code, na porta 5500, que já está liberada em `origens_permitidas`. Abrir o arquivo com dois cliques não funciona, porque a origem `file://` não está na lista.
+Você já conhece o `fetch` de Web I. A novidade é que agora **a API é sua**.
 
-> ⚠️ **Nunca coloque o token no JavaScript do site.** Qualquer visitante consegue lê-lo. Por isso este exemplo só lista. Para cadastrar pela tela, é preciso login com JWT, tema da aula de segurança.
+> ⚠️ **Nunca escreva o token no JavaScript**: qualquer visitante consegue lê-lo. Por isso a página só lista os livros. Para cadastrar, o usuário precisa fazer login, assunto da aula de segurança.
 
----
+### 2. O que é CORS?
 
-## 12. Publicando no cPanel
+Se o front-end estiver em **outro endereço**, como o Live Server em `http://localhost:5500`, o navegador bloqueia o acesso até a API autorizar. É isso que faz o passo 2 do `index.php`, com a lista `origens_permitidas` do `config.php`.
 
-**Quem publica é o professor, depois de revisar o código.** Em hospedagem compartilhada, todo PHP da conta costuma rodar com o mesmo usuário e poderia ler arquivos de outros sites.
+### 3. Seu back-end consumindo outra API
 
-1. **PHP:** confirme que o domínio usa PHP 8.3 com `pdo_mysql`, `mbstring` e `curl`.
-2. **Banco:** em *Database Wizard*, crie o banco e um usuário com senha forte. Marque só `SELECT`, `INSERT`, `UPDATE` e `DELETE`. Anote os nomes completos, com o prefixo da conta.
-3. **Tabelas:** no *phpMyAdmin*, selecione o banco e importe `sql/banco.sql`.
-4. **Código:** em *Controle de Versão do Git*, clone o repositório para uma pasta **fora** de `public_html`, como `api-livros`. Sem Git, envie a pasta pelo Gerenciador de Arquivos.
-5. **Subdomínio:** crie um, como `web2.seudominio.com.br`, com a raiz em **`api-livros/public`**. Se o painel só aceitar pastas dentro de `public_html`, coloque o projeto lá: o `.htaccess` da raiz bloqueia o acesso direto aos outros arquivos.
-6. **Configuração:** no servidor, copie `config.exemplo.php` para `config.php` e preencha banco, usuário, senha e um token longo. Use `localhost` como host.
-7. **Teste:** abra `https://web2.seudominio.com.br/api/v1/livros`.
+Abra `http://localhost/api-livros/public/api/v1/ceps/01001000`:
 
-Para atualizar depois, use *Update from Remote* no painel do Git. O `config.php` não é afetado, porque está no `.gitignore`.
+```php
+<?php
+// Consulta um serviço externo: o ViaCEP.
+class CepService
+{
+    public function buscar(string $cep): array
+    {
+        $curl = curl_init("https://viacep.com.br/ws/$cep/json/");
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true); // devolve o texto em vez de imprimir
+        curl_setopt($curl, CURLOPT_TIMEOUT, 5);           // espera no máximo 5 segundos
+        $resposta = curl_exec($curl);
+        $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
 
-### Um projeto e um banco por aluno
+        if ($resposta === false || $status !== 200) {
+            throw new ApiException(502, 'O serviço de CEP não respondeu.');
+        }
 
-Com a turma toda, use **um só subdomínio** e uma pasta por aluno, cada uma com o próprio `config.php`:
+        $endereco = json_decode($resposta, true);
 
-```
-web2/                        ← raiz do subdomínio
-├── ana_silva/               ← projeto completo, config.php com o banco da ana_silva
-│   ├── config.php
-│   └── public/
-└── beto/                    ← projeto completo, config.php com o banco do beto
-    ├── config.php
-    └── public/
-```
-
-O endereço de cada API fica assim: `https://web2.seudominio.com.br/ana_silva/public/api/v1/livros`.
-
-Não apague o `.htaccess` da raiz de cada projeto: é ele que impede o acesso direto aos arquivos fora de `public/`.
-
-### Checklist antes de publicar
-
-```
-☐ A raiz do subdomínio é a pasta public/ (ou há uma pasta por aluno, com o .htaccess da raiz)
-☐ config.php existe só no servidor
-☐ O token é longo e diferente do usado em aula
-☐ O site responde em https://
-☐ O endereço .../config.php NÃO mostra o arquivo
-☐ Nenhum dado pessoal real no banco
-☐ Backup feito
+        if (!is_array($endereco) || isset($endereco['erro'])) {
+            throw new ApiException(404, 'CEP não encontrado.');
+        }
+        return [
+            'cep'    => $endereco['cep'],
+            'rua'    => $endereco['logradouro'],
+            'cidade' => $endereco['localidade'],
+            'uf'     => $endereco['uf'],
+        ];
+    }
+}
 ```
 
----
-
-## 13. E o SOAP?
-
-Algumas hospedagens não trazem a extensão `soap` ativa. Há três caminhos:
-
-1. Ativar em *Select PHP Version → Extensions*, se o painel oferecer.
-2. Fazer a aula no Docker: o `Dockerfile` deste projeto já instala a extensão.
-3. Consumir o serviço **sem** a extensão, montando o envelope XML e enviando com `curl`. É trabalhoso, mas mostra o que o SOAP realmente é.
+O **cURL** funciona como o `fetch`, só que no servidor.
 
 ---
 
-## 14. Problemas comuns
+## 🎓 Agora é a Sua Vez: o Projeto N1
 
-| Sintoma | Causa provável |
-|---|---|
-| 500 em toda consulta | Dados errados no `config.php`; veja o log de erros do PHP |
-| 404 do Apache (página HTML) | `.htaccess` não enviado (arquivo oculto) ou raiz do subdomínio errada |
-| 403 em tudo | O subdomínio aponta para `api-livros`, e não para `api-livros/public` |
-| 401 com o token certo | O cabeçalho não chegou ao PHP; confira o `public/.htaccess` |
-| PUT, PATCH ou DELETE com 403 em HTML | Firewall da hospedagem (ModSecurity); fale com o suporte |
-| "blocked by CORS policy" | A origem do front não está em `origens_permitidas` |
-| Acentos quebrados | O banco ou a conexão não usa `utf8mb4` |
+Para criar a API do **seu tema**, siga esta ordem. Termine e teste cada passo antes do próximo:
+
+```
+☐ 1. Desenhe as 3 tabelas no papel, com as ligações entre elas
+☐ 2. Escreva o seu banco.sql e teste no phpMyAdmin
+☐ 3. Copie a pasta api-livros e renomeie para o seu tema
+☐ 4. Crie o Repository da primeira tabela
+☐ 5. Crie o Service, com as suas validações
+☐ 6. Crie o Controller
+☐ 7. Inclua os arquivos e a nova rota no index.php
+☐ 8. Teste tudo no Postman
+☐ 9. Repita para as outras tabelas
+☐ 10. Apague o que sobrou de livros e escreva o README
+```
+
+A API de livros é o exemplo da aula e não pode ser entregue como projeto. Os requisitos estão em [`projeto_programacao_web_II_N1_N2.md`](projeto_programacao_web_II_N1_N2.md).
+
+### Desafios extras
+- 🥉 Busca por título: `/livros?titulo=casmurro`
+- 🥈 Método PATCH, que altera só os campos enviados
+- 🥇 Impedir livro repetido do mesmo autor, com status 409
 
 ---
 
-## 15. Exercícios
+## 🚑 Erros Comuns
 
-1. Crie o recurso `/api/v1/autores` com CRUD completo. Qual status devolver ao excluir um autor que tem livros?
-2. Acrescente a busca `GET /api/v1/livros?titulo=casmurro` com consulta preparada.
-3. Implemente paginação com `?pagina=2&tamanho=10` e um limite máximo de itens.
-4. Crie uma terceira tabela, `categorias`, e relacione com livros.
-5. Mostre a seus colegas um ataque de SQL Injection em uma cópia **local** e explique por que o `prepare()` o impede.
+| O que aparece | O que fazer |
+|---------------|-------------|
+| O código PHP aparece na tela | Abra por `http://localhost/...`, e não com dois cliques |
+| `syntax error, unexpected...` | Veja a linha indicada **e a anterior**: costuma faltar `;`, `)` ou aspas |
+| `Undefined variable $nome` | Variável não criada, ou digitada diferente. `$Nome` e `$nome` são diferentes |
+| `Undefined array key "nome"` | O campo não veio. Use `?? ''` e confira o `name` do input |
+| `Unsupported operand types` ou `A non-numeric value` | Você usou `+` para juntar textos. Use o ponto |
+| `Cannot modify header information` | Algo foi impresso antes do `header()`, até mesmo um espaço antes de `<?php` |
+| `Connection refused` ou `No such file or directory` ao conectar | O MySQL está parado. Clique em Start no XAMPP |
+| `Access denied for user` | Usuário ou senha do banco errados |
+| `Unknown database 'web2'` | O banco não foi criado, ou tem outro nome |
+| `Table ... doesn't exist` | O `banco.sql` não foi executado no banco certo |
+| Erro 404 do Apache na API | Falta o arquivo `public/.htaccess`, que pode estar oculto |
+| Erro 500 na API | Veja o log: botão **Logs** do Apache, no XAMPP |
+| Hora errada com `date()` | Use `date_default_timezone_set('America/Sao_Paulo');` |
+
+### Como encontrar um erro:
+```php
+// Mostra o conteúdo da variável e para o programa
+var_dump($dados);
+exit;
+```
+
+> 💡 Leia a mensagem com calma. Ela quase sempre diz **o arquivo e a linha**.
 
 ---
 
-## 16. Próximos passos
+## 🐳 Alternativa: Rodando com Docker
 
-| Tema da ementa | Em PHP |
-|---|---|
-| Framework | Refazer esta API em Laravel ou Slim e comparar |
-| Autenticação | `password_hash` e JWT com `firebase/php-jwt` |
-| Testes | PHPUnit, começando pelo `LivroService` |
-| Documentação | OpenAPI/Swagger |
-| GraphQL | `webonyx/graphql-php` |
+Não quer instalar o XAMPP? Com o Docker instalado, abra o terminal na pasta `api-livros`:
+
+```bash
+docker compose up -d --build
+```
+
+A API fica em `http://localhost:8080/api/v1/livros`, com o token `token-local`, e o banco já vem preenchido. Se alterar o código, rode o comando de novo. Você vai aprender a criar esses arquivos no encontro 14.
+
+---
+
+## 🎉 Conclusão
+
+Você saiu do "Olá, mundo" e chegou a uma API em camadas, com banco de dados, validação e segurança básica!
+
+### Checklist:
+```
+☐ Sei criar e executar um arquivo PHP
+☐ Uso variáveis, condições, arrays e foreach
+☐ Crio funções com tipos
+☐ Recebo e valido dados de formulário
+☐ Crio classes e trato exceções
+☐ Conecto ao banco com PDO
+☐ Uso prepare em todo SQL com dados do usuário
+☐ Devolvo JSON com o status correto
+☐ Sei explicar o papel de Controller, Service e Repository
+☐ Testo a API no Postman, inclusive os erros
+```
+
+---
+
+## 📎 Links Úteis
+
+- **Manual do PHP em português**: [php.net/manual/pt_BR](https://www.php.net/manual/pt_BR/)
+- **PHP: Do Jeito Certo**: [phptherightway.com](https://phptherightway.com)
+- **Guia da disciplina**: [`programacao_web_ii.md`](programacao_web_ii.md)
+- **Tutorial de REST**: [`tutorial_REST_RESTful.md`](tutorial_REST_RESTful.md)
 
 ---
 
