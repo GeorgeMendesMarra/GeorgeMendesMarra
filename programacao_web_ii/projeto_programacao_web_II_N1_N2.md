@@ -11,17 +11,22 @@
 
 ## 1. Apresentação
 
-Este documento define o **Projeto Integrador** da disciplina de Programação Web II, elaborado com base na ementa: Frameworks especiais de desenvolvimento para Web, WebServices (SOAP, WSDL, SaaS, IaaS e PaaS), Arquitetura REST e sistemas RESTful, Desenvolvimento de backend, GraphQL e tecnologia Docker.
+Este documento define o **Projeto Integrador** da disciplina de Programação Web II. Ele dá continuidade ao projeto de Programação Web I: o front-end construído anteriormente passa a consumir uma **API própria**, desenvolvida pelo aluno.
 
-O projeto será desenvolvido **individualmente ou em grupo (definido pelo professor em sala)** e entregue em **duas etapas**. Ele dá continuidade ao projeto de Programação Web I: o front-end construído anteriormente (HTML, CSS, JavaScript, jQuery e Bootstrap) passa a consumir uma **API própria**, desenvolvida pelo aluno.
+O projeto é **individual** e tem **duas entregas**, sobre o **mesmo sistema**:
+
+| Entrega | O que é | Valor |
+|---|---|---|
+| **N1** | API REST com banco de dados | **10,0 pontos** |
+| **N2** | Aplicação completa de back-end: a API da N1, corrigida e ampliada | **10,0 pontos** |
 
 ## 2. Objetivo Geral
 
-Desenvolver um **back-end completo, documentado e containerizado**, expondo uma API RESTful (e, na segunda etapa, um endpoint GraphQL), com persistência em banco de dados, consumida por um front-end web.
+Desenvolver um back-end documentado e containerizado, com API RESTful, endpoint GraphQL, autenticação e persistência em banco de dados, consumido por um front-end web.
 
 ## 3. Tema do Projeto
 
-Cada aluno/grupo deverá escolher **um domínio de aplicação** dentre as opções abaixo (ou propor outro, mediante aprovação do professor):
+Cada aluno escolhe **um tema** e permanece com ele nas duas entregas:
 
 - Sistema de gestão de tarefas/projetos;
 - Catálogo de produtos com carrinho de compras (sem pagamento real);
@@ -30,127 +35,183 @@ Cada aluno/grupo deverá escolher **um domínio de aplicação** dentre as opç�
 - Blog com autores, posts e comentários;
 - Controle financeiro pessoal (receitas e despesas).
 
-Sugestão: reaproveitar o tema do projeto de Programação Web I, para que o front-end já existente passe a consumir a API.
+Outros temas precisam de aprovação do professor. Recomenda-se reaproveitar o tema de Programação Web I.
 
-## 4. Requisitos Técnicos Gerais
+> ⚠️ A **API de livros** usada em aula é o exemplo da disciplina e **não pode ser entregue como projeto**. Quem escolher Biblioteca deve incluir os empréstimos e suas regras, com modelagem própria.
 
-O projeto deverá obrigatoriamente conter, ao final das duas entregas:
+## 4. Tecnologias
 
-1. **API RESTful** com pelo menos **3 recursos (entidades)** relacionados entre si;
-2. **CRUD completo** (GET, POST, PUT/PATCH, DELETE) em pelo menos 2 recursos;
-3. Uso correto de **verbos HTTP**, **códigos de status** e URIs orientadas a recursos;
-4. **Persistência em banco de dados** (H2 em desenvolvimento; PostgreSQL ou MySQL na entrega final);
-5. **Validação de dados** de entrada e **tratamento padronizado de erros** (JSON de erro consistente);
-6. **Arquitetura em camadas** (controller, service, repository, model/DTO);
-7. **Documentação da API** (OpenAPI/Swagger ou coleção Postman/Insomnia);
-8. **Consumo de uma API externa** (ex.: ViaCEP, cotação de moedas, clima) — conceito de WebService/SaaS;
-9. **GraphQL** (segunda entrega) para ao menos uma consulta e uma mutation;
-10. **Docker**: `Dockerfile` e `docker-compose.yml` para subir API + banco com um único comando;
-11. **Controle de versão** com Git, com commits frequentes e descritivos;
-12. **README.md** completo e **código comentado e indentado**.
+| Finalidade | Tecnologia |
+|---|---|
+| Linguagem | **PHP 8.3** |
+| Banco de dados | **MySQL 8.0**, com acesso por **PDO** |
+| Teste da API | Postman ou Insomnia |
+| Contêineres | Docker e Docker Compose |
+| Versionamento | Git e GitHub |
 
-> **Stack de referência:** Java + Spring Boot (Web, Data JPA, Validation). Outras stacks (Node.js/Express, Python/FastAPI, PHP/Laravel, .NET) poderão ser aceitas **mediante aprovação prévia do professor**.
+- Na **N1**, a API é feita em **PHP puro**, sem framework.
+- Na **N2**, podem ser usadas bibliotecas instaladas pelo Composer, como `firebase/php-jwt`, `webonyx/graphql-php` e PHPUnit.
+- Outra linguagem ou framework (Laravel, Slim, Python/Flask, Node.js/Express, Java/Spring Boot) só com **aprovação prévia do professor**.
 
-## 5. Estrutura do Projeto (sugestão de organização de pastas)
+Material de apoio: [`tutorial_backend_php.md`](tutorial_backend_php.md).
+
+## 5. Estrutura do Projeto (sugestão)
 
 ```
 projeto-api/
-│
-├── src/main/java/br/edu/unialfa/projeto/
-│   ├── controller/
-│   ├── service/
-│   ├── repository/
-│   ├── model/
-│   ├── dto/
-│   └── exception/
-├── src/main/resources/
-│   └── application.properties
+├── public/
+│   ├── .htaccess
+│   └── index.php
+├── src/
+│   ├── Controller/
+│   ├── Service/
+│   └── Repository/
+├── sql/
+│   └── banco.sql
+├── docs/                  (coleção Postman, diagrama, prints)
+├── tests/                 (N2)
+├── config.exemplo.php
+├── .gitignore
 ├── Dockerfile
 ├── docker-compose.yml
-├── pom.xml
-├── docs/
-│   └── (coleção Postman, diagramas, prints)
 └── README.md
 ```
 
-## 6. Etapas de Entrega
+---
 
-O projeto será avaliado em **duas entregas**. A primeira concentra-se em **WebServices, REST e back-end**; a segunda acrescenta **GraphQL, Docker e integração com o front-end**.
+## 6. Primeira Entrega (N1) — API com Banco de Dados — 10,0 pontos
+
+**Data:** a definir pelo professor
+
+### 6.1 Requisitos obrigatórios
+
+1. **Banco de dados** com pelo menos **3 tabelas relacionadas**, com chaves primárias e estrangeiras;
+2. Arquivo **`sql/banco.sql`** que cria as tabelas e insere dados de exemplo;
+3. **API RESTful** com **CRUD completo** (GET, POST, PUT ou PATCH, DELETE) em pelo menos **2 recursos** e listagem no terceiro;
+4. URIs orientadas a recursos, **verbos HTTP** e **códigos de status** corretos (200, 201, 204, 400, 404 e 422, quando se aplicarem);
+5. **Arquitetura em camadas**: Controller, Service e Repository;
+6. **Validação** dos dados de entrada e **erros em JSON** com formato padronizado;
+7. **Consultas preparadas** em todo SQL que receba dados do usuário;
+8. **Senhas fora do GitHub**: `config.php` no `.gitignore` e `config.exemplo.php` no repositório;
+9. **Coleção do Postman/Insomnia** com todas as rotas, incluindo casos de erro;
+10. **README.md** com nome do aluno, tema, diagrama do banco, tabela de endpoints e instruções para executar.
+
+O `Dockerfile` e o `docker-compose.yml` fornecidos em aula podem ser usados para executar o projeto. Eles **não são avaliados** nesta entrega.
+
+### 6.2 Critérios de avaliação da N1
+
+| Critério | Pontos |
+|---|---|
+| Banco de dados: modelagem, relacionamentos e `banco.sql` | 1,5 |
+| API REST: recursos, CRUD, verbos e códigos de status | 2,5 |
+| Arquitetura em camadas | 1,5 |
+| Validação e tratamento padronizado de erros | 1,5 |
+| Segurança: consultas preparadas e senhas fora do GitHub | 1,0 |
+| README e coleção do Postman/Insomnia | 1,0 |
+| Demonstração e explicação do código | 1,0 |
+| **Total** | **10,0** |
 
 ---
 
-### 6.1 Primeira Entrega (N1) — data a definir pelo professor
+## 7. Segunda Entrega (N2) — Aplicação Completa de Back-End — 10,0 pontos
 
-**Foco:** API RESTful funcional com persistência e documentação.
+**Data:** a definir pelo professor
 
-**Itens obrigatórios nesta etapa:**
+A N2 **parte da API da N1**, com os erros apontados na correção já resolvidos.
 
-- Modelagem do domínio (diagrama de entidades e relacionamentos);
-- Projeto Spring Boot (ou stack aprovada) com arquitetura em camadas;
-- **3 recursos** com relacionamentos, e **CRUD completo em pelo menos 2**;
-- Validação com Bean Validation e tratamento global de exceções;
-- Banco H2 (ou outro) configurado e populado com dados de exemplo;
-- Documentação da API (Swagger/OpenAPI ou coleção Postman);
-- **Consumo de uma API externa** (WebService de terceiros) por meio de `RestClient`, `RestTemplate` ou `WebClient`;
-- **README.md** com:
-  * Nome do(s) aluno(s) e tema escolhido;
-  * Descrição do projeto e diagrama de entidades;
-  * Tabela de endpoints (verbo, URI, descrição, códigos de status);
-  * Como executar o projeto localmente.
+### 7.1 Requisitos obrigatórios
 
-**Formato de entrega:** link de repositório (GitHub/GitLab) ou arquivo compactado (.zip), conforme orientação do professor.
+1. **Autenticação**: cadastro e login de usuários, senhas com `password_hash` e **JWT** protegendo as rotas de escrita;
+2. **GraphQL**: endpoint com schema próprio, pelo menos **2 queries e 1 mutation**;
+3. **Docker**: `Dockerfile` e `docker-compose.yml` **escritos pelo aluno**, que sobem API e banco com um único comando, com volume persistente;
+4. **Variáveis de ambiente** para senhas e chaves, sem valores reais no repositório;
+5. **Consumo de uma API externa** pelo back-end (ViaCEP, cotação de moedas, clima), com tempo limite e tratamento de falha;
+6. **Front-end** consumindo a API com `fetch` ou jQuery AJAX, com CORS configurado, login, listagem e pelo menos um cadastro;
+7. **Testes automatizados**: pelo menos **5 testes**, incluindo casos de erro;
+8. **Documentação OpenAPI/Swagger** da API REST;
+9. **README.md** atualizado com `docker compose up`, exemplos de GraphQL, como rodar os testes e prints das telas.
 
----
+### 7.2 Critérios de avaliação da N2
 
-### 6.2 Segunda Entrega (N2) — data a definir pelo professor
-
-**Foco:** GraphQL, contêineres e integração ponta a ponta.
-
-**Itens obrigatórios nesta etapa:**
-
-- **Endpoint GraphQL** com schema próprio, ao menos 2 queries e 1 mutation;
-- **Dockerfile** (preferencialmente multi-stage) e **docker-compose.yml** subindo API + banco (PostgreSQL ou MySQL) com volume persistente;
-- Configuração por **variáveis de ambiente** (sem senhas fixas no código);
-- **Autenticação** simples (ex.: JWT ou Basic Auth) protegendo ao menos um conjunto de endpoints;
-- **Integração com o front-end** de Programação Web I (ou novo front) consumindo a API via `fetch`/jQuery AJAX, com CORS configurado;
-- Testes automatizados: pelo menos **5 testes** (unitários e/ou de integração);
-- Atualização do **README.md**, incluindo:
-  * Instruções para subir o ambiente com `docker compose up`;
-  * Exemplos de queries/mutations GraphQL;
-  * Prints das principais telas e chamadas.
-
-**Formato de entrega:** repositório atualizado (GitHub/GitLab) ou arquivo compactado (.zip) com o projeto completo.
+| Critério | Pontos |
+|---|---|
+| Autenticação com `password_hash` e JWT | 1,5 |
+| GraphQL: schema, queries e mutation | 1,5 |
+| Docker: `Dockerfile`, Compose, volume e variáveis de ambiente | 2,0 |
+| Front-end integrado à API e CORS | 1,5 |
+| Consumo de API externa com tratamento de falha | 1,0 |
+| Testes automatizados | 1,0 |
+| OpenAPI/Swagger e README | 0,5 |
+| Demonstração e explicação do código | 1,0 |
+| **Total** | **10,0** |
 
 ---
 
-## 7. Critérios de Avaliação
+## 8. Forma de Entrega
 
-| Critério                                                     | Peso |
-| ------------------------------------------------------------ | ---- |
-| API REST: modelagem, verbos, status codes e boas práticas    | 25%  |
-| Back-end: arquitetura em camadas, validação e persistência   | 20%  |
-| GraphQL                                                      | 10%  |
-| Docker (Dockerfile e Compose funcionando)                    | 15%  |
-| Consumo de WebService externo e integração com o front-end   | 10%  |
-| Documentação da API e README                                 | 10%  |
-| Testes, segurança básica e boas práticas (Git, código limpo) | 10%  |
+- Link do **repositório individual no GitHub**, com commits frequentes e descritivos ao longo do desenvolvimento;
+- Marcar a versão entregue com uma tag: **`n1`** na primeira entrega e **`n2`** na segunda;
 
-## 8. Cronograma Resumo
+```bash
+git tag n1
+git push origin n1
+```
 
-| Etapa           | Conteúdo                                                       | Data de Entrega |
-| --------------- | -------------------------------------------------------------- | --------------- |
-| 1ª Entrega (N1) | WebServices + REST + Back-end (API com persistência e docs)   | a definir       |
-| 2ª Entrega (N2) | GraphQL + Docker + autenticação + integração com o front-end  | a definir       |
+- O projeto deve executar seguindo **apenas as instruções do README**;
+- Use somente **dados fictícios**, sem dados pessoais reais.
 
-## 9. Observações Finais
+### Demonstração
+
+Cada aluno apresenta o projeto funcionando, explica um trecho escolhido pelo professor e faz **uma pequena alteração no código na hora**.
+
+### Publicação
+
+Os projetos são corrigidos a partir do GitHub. Os selecionados na N2 poderão ser publicados pelo professor na hospedagem da disciplina, cada um com o próprio banco de dados. A publicação **não vale nota**.
+
+## 9. Cronograma Resumo
+
+| Etapa | Conteúdo | Encontros | Data de Entrega |
+|---|---|---|---|
+| **N1** | REST, back-end em camadas e banco de dados | 1 a 8 | a definir |
+| **N2** | API externa, autenticação, testes, GraphQL, Docker e front-end | 9 a 15 | a definir |
+
+## 10. Checklist do Aluno
+
+**N1**
+
+```
+☐ banco.sql cria as tabelas e os dados sem erro
+☐ CRUD completo em 2 recursos e listagem no terceiro
+☐ Id inexistente devolve 404, e dado inválido devolve 422
+☐ Nenhum SQL montado com texto vindo do usuário
+☐ config.php NÃO está no GitHub
+☐ Coleção do Postman e README completos
+☐ Tag n1 enviada
+```
+
+**N2**
+
+```
+☐ Erros apontados na N1 corrigidos
+☐ docker compose up funciona em uma pasta recém-clonada
+☐ Os dados continuam após parar e subir os contêineres
+☐ Rota de escrita sem JWT devolve 401
+☐ GraphQL com 2 queries e 1 mutation
+☐ Front-end com login, listagem e cadastro
+☐ 5 testes passando
+☐ Swagger e README atualizados
+☐ Tag n2 enviada
+```
+
+## 11. Observações Finais
 
 - O uso de conteúdo copiado de terceiros sem autoria/adaptação própria não será aceito;
-- Ferramentas de IA podem ser usadas como apoio, mas o aluno deve **compreender e saber explicar** todo o código entregue (poderá haver arguição);
-- **Nunca** versionar senhas, tokens ou chaves de API; use variáveis de ambiente e `.gitignore`;
+- Ferramentas de IA podem ser usadas como apoio, mas o aluno deve **compreender e saber explicar** todo o código entregue;
+- **Nunca** versionar senhas, tokens ou chaves de API. Se acontecer, troque a senha: apagar o arquivo não a remove do histórico do Git;
 - Dúvidas técnicas devem ser encaminhadas ao professor durante os encontros ou horário de atendimento;
 - Alterações neste documento poderão ser comunicadas em sala pelo professor responsável.
 
-## 10. Bibliografia
+## 12. Bibliografia
 
 ### Bibliografia Básica
 
