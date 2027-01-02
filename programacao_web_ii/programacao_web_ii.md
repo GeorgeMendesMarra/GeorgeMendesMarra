@@ -1,274 +1,217 @@
-# 🌐 Programação Web II — Guia da Disciplina (Back-End, Serviços Web e Contêineres)
+# CENTRO UNIVERSITÁRIO ALVES FARIA — UNIALFA
 
-Um guia completo para quem já domina o front-end e quer dominar o **lado servidor**: WebServices, REST, back-end, GraphQL e Docker.
-
-**Curso:** Análise e Desenvolvimento de Sistemas — ADS · **Instituição:** UniAlfa · **Professor:** George Mendes Marra
-
----
-
-## 📌 Índice
-
-1. [Ementa](#-ementa)
-2. [Objetivos da disciplina](#-objetivos-da-disciplina)
-3. [Pré-requisitos](#-pré-requisitos)
-4. [Visão geral: do front-end ao back-end](#-visão-geral-do-front-end-ao-back-end)
-5. [Mapa dos materiais](#-mapa-dos-materiais)
-6. [Frameworks especiais de desenvolvimento para Web](#-frameworks-especiais-de-desenvolvimento-para-web)
-7. [WebServices, SaaS, IaaS e PaaS (resumo)](#-webservices-saas-iaas-e-paas-resumo)
-8. [REST e sistemas RESTful (resumo)](#-rest-e-sistemas-restful-resumo)
-9. [Desenvolvimento de back-end (resumo)](#-desenvolvimento-de-back-end-resumo)
-10. [GraphQL (resumo)](#-graphql-resumo)
-11. [Docker (resumo)](#-docker-resumo)
-12. [Ferramentas do curso](#-ferramentas-do-curso)
-13. [Plano de aulas sugerido](#-plano-de-aulas-sugerido)
-14. [Avaliação](#-avaliação)
-15. [Roteiro de aprendizado](#-roteiro-de-aprendizado)
-16. [Bibliografia](#-bibliografia)
-17. [Links úteis](#-links-úteis)
+**Curso:** Análise e Desenvolvimento de Sistemas — ADS
+**Disciplina:** Programação Web II
+**Carga Horária:** 60 horas
+**Professor:** George Mendes Marra
 
 ---
 
-## 📖 Ementa
+# PROJETO DE DESENVOLVIMENTO WEB — BACK-END, APIs E CONTÊINERES
 
-**Frameworks especiais de Desenvolvimento para Web. WebServices (SOAP, WSDL, SaaS, IaaS e PaaS). Arquitetura REST e sistemas RESTful. Desenvolvimento de backend. GraphQL. Tecnologia Docker.**
+## 1. Apresentação
 
----
+Este documento define o **Projeto Integrador** da disciplina de Programação Web II. Ele dá continuidade ao projeto de Programação Web I: o front-end construído anteriormente passa a consumir uma **API própria**, desenvolvida pelo aluno.
 
-## 🎯 Objetivos da disciplina
+O projeto é **individual** e tem **duas entregas**, sobre o **mesmo sistema**:
 
-Ao final da disciplina, o aluno será capaz de:
-
-- 🧩 Explicar o que são **WebServices** e diferenciar **SOAP/WSDL** de **REST**;
-- ☁️ Distinguir os modelos de nuvem **SaaS, IaaS e PaaS** e escolher o adequado a cada cenário;
-- 🔌 Projetar e implementar **APIs RESTful** com boas práticas (recursos, verbos, status codes, versionamento);
-- 🛠️ Desenvolver um **back-end** em camadas, com persistência, validação, segurança básica e testes;
-- 🔗 **Consumir** serviços externos e integrar a API ao front-end;
-- 🕸️ Criar e consultar um endpoint **GraphQL**;
-- 🐳 **Containerizar** a aplicação com **Docker** e orquestrar API + banco com **Docker Compose**.
-
----
-
-## ✅ Pré-requisitos
-
-- HTML5, CSS3, JavaScript, jQuery e Bootstrap (Programação Web I);
-- Lógica de programação e **Java** com orientação a objetos;
-- Noções de banco de dados relacional e SQL;
-- Uso básico de terminal e **Git**.
-
----
-
-## 🔄 Visão geral: do front-end ao back-end
-
-Em Programação Web I você construiu o que o usuário **vê**. Agora vamos construir o que acontece **nos bastidores**:
-
-```
-┌────────────┐   HTTP/JSON    ┌──────────────┐   JPA/SQL   ┌──────────────┐
-│ Front-end  │ ─────────────► │  API (REST / │ ──────────► │  Banco de    │
-│ (navegador)│ ◄───────────── │   GraphQL)   │ ◄────────── │  dados       │
-└────────────┘                └──────────────┘             └──────────────┘
-      │                              │
-      └────── tudo empacotado em contêineres Docker (Compose) ──────┘
-```
-
-> 💡 **Analogia do restaurante:** o front-end é o salão (cardápio, mesas, garçom); a API é o garçom que leva e traz pedidos em um formato combinado; o back-end é a cozinha; o banco de dados é a despensa; o Docker é a "marmita padronizada" que permite montar a mesma cozinha em qualquer lugar.
-
----
-
-## 🗺️ Mapa dos materiais
-
-| Arquivo | Conteúdo |
-|---|---|
-| [`programacao_web_ii.md`](programacao_web_ii.md) | Este guia geral da disciplina |
-| [`projeto_programacao_web_II_N1_N2.md`](projeto_programacao_web_II_N1_N2.md) | Projeto integrador com as entregas N1 e N2 |
-| [`tutorial_webservices_soap_wsdl.md`](tutorial_webservices_soap_wsdl.md) | WebServices, SOAP, WSDL, SaaS, IaaS e PaaS |
-| [`tutorial_rest_restful.md`](tutorial_rest_restful.md) | Arquitetura REST e sistemas RESTful |
-| [`tutorial_backend_spring_boot.md`](tutorial_backend_spring_boot.md) | Desenvolvimento de back-end com Java + Spring Boot |
-| [`tutorial_graphql.md`](tutorial_graphql.md) | GraphQL (schema, queries, mutations, Spring) |
-| [`tutorial_docker.md`](tutorial_docker.md) | Docker, Dockerfile e Docker Compose |
-
-**Ordem de estudo sugerida:** WebServices → REST → Back-end → GraphQL → Docker → Projeto.
-
----
-
-## 🧰 Frameworks especiais de desenvolvimento para Web
-
-Frameworks fornecem **estrutura, convenções e componentes prontos** para acelerar o desenvolvimento e padronizar o código.
-
-| Ecossistema | Frameworks | Destaque |
+| Entrega | O que é | Valor |
 |---|---|---|
-| **Java** | **Spring Boot**, Quarkus, Micronaut, Jakarta EE, JSF | Referência da disciplina; forte no mercado corporativo |
-| **JavaScript/TypeScript** | Express, NestJS, Fastify | Mesma linguagem do front-end |
-| **Python** | Django, FastAPI, Flask | Produtividade e integração com dados/IA |
-| **PHP** | Laravel, Symfony | Grande base instalada |
-| **C#** | ASP.NET Core | Ecossistema Microsoft |
+| **N1** | API REST com banco de dados | **10,0 pontos** |
+| **N2** | Aplicação completa de back-end: a API da N1, corrigida e ampliada | **10,0 pontos** |
 
-Conceitos comuns: **injeção de dependência**, **ORM**, **roteamento**, **filtros/middlewares**, **convenção sobre configuração**.
+## 2. Objetivo Geral
 
-> 📌 Os tutoriais usam **Java + Spring Boot** por continuidade com a formação em Java do curso. Outras stacks podem ser usadas no projeto mediante aprovação do professor.
+Desenvolver um back-end documentado e containerizado, com API RESTful, endpoint GraphQL, autenticação e persistência em banco de dados, consumido por um front-end web.
+
+## 3. Tema do Projeto
+
+Cada aluno escolhe **um tema** e permanece com ele nas duas entregas:
+
+- Sistema de gestão de tarefas/projetos;
+- Catálogo de produtos com carrinho de compras (sem pagamento real);
+- Sistema de agendamento (clínica, salão, quadra);
+- Biblioteca/acervo com empréstimos;
+- Blog com autores, posts e comentários;
+- Controle financeiro pessoal (receitas e despesas).
+
+Outros temas precisam de aprovação do professor. Recomenda-se reaproveitar o tema de Programação Web I.
+
+> ⚠️ A **API de livros** usada em aula é o exemplo da disciplina e **não pode ser entregue como projeto**. Quem escolher Biblioteca deve incluir os empréstimos e suas regras, com modelagem própria.
+
+## 4. Tecnologias
+
+| Finalidade | Tecnologia |
+|---|---|
+| Linguagem | **PHP 8.3** |
+| Banco de dados | **MySQL 8.0**, com acesso por **PDO** |
+| Teste da API | Postman ou Insomnia |
+| Contêineres | Docker e Docker Compose |
+| Versionamento | Git e GitHub |
+
+- Na **N1**, a API é feita em **PHP puro**, sem framework.
+- Na **N2**, podem ser usadas bibliotecas instaladas pelo Composer, como `firebase/php-jwt`, `webonyx/graphql-php` e PHPUnit.
+- Outra linguagem ou framework (Laravel, Slim, Python/Flask, Node.js/Express, Java/Spring Boot) só com **aprovação prévia do professor**.
+
+Material de apoio: [`tutorial_backend_php.md`](tutorial_backend_php.md).
+
+## 5. Estrutura do Projeto (sugestão)
+
+```
+projeto-api/
+├── public/
+│   ├── .htaccess
+│   └── index.php
+├── src/
+│   ├── Controller/
+│   ├── Service/
+│   └── Repository/
+├── sql/
+│   └── banco.sql
+├── docs/                  (coleção Postman, diagrama, prints)
+├── tests/                 (N2)
+├── config.exemplo.php
+├── .gitignore
+├── Dockerfile
+├── docker-compose.yml
+└── README.md
+```
 
 ---
 
-## ☁️ WebServices, SaaS, IaaS e PaaS (resumo)
+## 6. Primeira Entrega (N1) — API com Banco de Dados — 10,0 pontos
 
-- **WebService:** funcionalidade exposta pela rede para ser consumida por outras aplicações.
-- **SOAP:** protocolo baseado em **XML** com envelope (`Envelope`, `Header`, `Body`, `Fault`).
-- **WSDL:** **contrato** XML do serviço SOAP (tipos, mensagens, operações, binding e endereço).
-- **IaaS:** você aluga infraestrutura (VMs, rede, disco) — ex.: EC2.
-- **PaaS:** você envia o código e a plataforma cuida do resto — ex.: Render, Heroku.
-- **SaaS:** software pronto pela internet — ex.: Gmail, Trello.
+**Data:** a definir pelo professor
 
-➡️ Detalhes e exercícios em [`tutorial_webservices_soap_wsdl.md`](tutorial_webservices_soap_wsdl.md).
+### 6.1 Requisitos obrigatórios
 
----
+1. **Banco de dados** com pelo menos **3 tabelas relacionadas**, com chaves primárias e estrangeiras;
+2. Arquivo **`sql/banco.sql`** que cria as tabelas e insere dados de exemplo;
+3. **API RESTful** com **CRUD completo** (GET, POST, PUT ou PATCH, DELETE) em pelo menos **2 recursos** e listagem no terceiro;
+4. URIs orientadas a recursos, **verbos HTTP** e **códigos de status** corretos (200, 201, 204, 400, 404 e 422, quando se aplicarem);
+5. **Arquitetura em camadas**: Controller, Service e Repository;
+6. **Validação** dos dados de entrada e **erros em JSON** com formato padronizado;
+7. **Consultas preparadas** em todo SQL que receba dados do usuário;
+8. **Senhas fora do GitHub**: `config.php` no `.gitignore` e `config.exemplo.php` no repositório;
+9. **Coleção do Postman/Insomnia** com todas as rotas, incluindo casos de erro;
+10. **README.md** com nome do aluno, tema, diagrama do banco, tabela de endpoints e instruções para executar.
 
-## 🔌 REST e sistemas RESTful (resumo)
+O `Dockerfile` e o `docker-compose.yml` fornecidos em aula podem ser usados para executar o projeto. Eles **não são avaliados** nesta entrega.
 
-```
-GET    /api/v1/livros        → lista        (200)
-GET    /api/v1/livros/42     → detalha      (200 / 404)
-POST   /api/v1/livros        → cria         (201 + Location)
-PUT    /api/v1/livros/42     → substitui    (200 / 204)
-PATCH  /api/v1/livros/42     → altera parte (200)
-DELETE /api/v1/livros/42     → remove       (204)
-```
+### 6.2 Critérios de avaliação da N1
 
-Princípios: cliente-servidor, **stateless**, cache, interface uniforme, camadas e código sob demanda (opcional).
-
-➡️ Detalhes em [`tutorial_rest_restful.md`](tutorial_rest_restful.md).
-
----
-
-## 🛠️ Desenvolvimento de back-end (resumo)
-
-Arquitetura em camadas:
-
-```
-Controller  →  Service  →  Repository  →  Banco
- (HTTP)        (regras)     (dados)
-```
-
-Tópicos: entidades JPA, DTOs, validação (`@Valid`), tratamento global de erros, relacionamentos, perfis de configuração, consumo de API externa, CORS, JWT, testes (JUnit/Mockito/MockMvc) e documentação (OpenAPI/Swagger).
-
-➡️ Detalhes em [`tutorial_backend_spring_boot.md`](tutorial_backend_spring_boot.md).
+| Critério | Pontos |
+|---|---|
+| Banco de dados: modelagem, relacionamentos e `banco.sql` | 1,5 |
+| API REST: recursos, CRUD, verbos e códigos de status | 2,5 |
+| Arquitetura em camadas | 1,5 |
+| Validação e tratamento padronizado de erros | 1,5 |
+| Segurança: consultas preparadas e senhas fora do GitHub | 1,0 |
+| README e coleção do Postman/Insomnia | 1,0 |
+| Demonstração e explicação do código | 1,0 |
+| **Total** | **10,0** |
 
 ---
 
-## 🕸️ GraphQL (resumo)
+## 7. Segunda Entrega (N2) — Aplicação Completa de Back-End — 10,0 pontos
 
-```graphql
-query {
-  livro(id: 1) {
-    titulo
-    autor { nome }
-  }
-}
-```
+**Data:** a definir pelo professor
 
-O cliente **escolhe os campos** e recebe tudo em **uma requisição**, evitando *over-fetching* e *under-fetching*. Operações: `query`, `mutation` e `subscription`.
+A N2 **parte da API da N1**, com os erros apontados na correção já resolvidos.
 
-➡️ Detalhes em [`tutorial_graphql.md`](tutorial_graphql.md).
+### 7.1 Requisitos obrigatórios
+
+1. **Autenticação**: cadastro e login de usuários, senhas com `password_hash` e **JWT** protegendo as rotas de escrita;
+2. **GraphQL**: endpoint com schema próprio, pelo menos **2 queries e 1 mutation**;
+3. **Docker**: `Dockerfile` e `docker-compose.yml` **escritos pelo aluno**, que sobem API e banco com um único comando, com volume persistente;
+4. **Variáveis de ambiente** para senhas e chaves, sem valores reais no repositório;
+5. **Consumo de uma API externa** pelo back-end (ViaCEP, cotação de moedas, clima), com tempo limite e tratamento de falha;
+6. **Front-end** consumindo a API com `fetch` ou jQuery AJAX, com CORS configurado, login, listagem e pelo menos um cadastro;
+7. **Testes automatizados**: pelo menos **5 testes**, incluindo casos de erro;
+8. **Documentação OpenAPI/Swagger** da API REST;
+9. **README.md** atualizado com `docker compose up`, exemplos de GraphQL, como rodar os testes e prints das telas.
+
+### 7.2 Critérios de avaliação da N2
+
+| Critério | Pontos |
+|---|---|
+| Autenticação com `password_hash` e JWT | 1,5 |
+| GraphQL: schema, queries e mutation | 1,5 |
+| Docker: `Dockerfile`, Compose, volume e variáveis de ambiente | 2,0 |
+| Front-end integrado à API e CORS | 1,5 |
+| Consumo de API externa com tratamento de falha | 1,0 |
+| Testes automatizados | 1,0 |
+| OpenAPI/Swagger e README | 0,5 |
+| Demonstração e explicação do código | 1,0 |
+| **Total** | **10,0** |
 
 ---
 
-## 🐳 Docker (resumo)
+## 8. Forma de Entrega
+
+- Link do **repositório individual no GitHub**, com commits frequentes e descritivos ao longo do desenvolvimento;
+- Marcar a versão entregue com uma tag: **`n1`** na primeira entrega e **`n2`** na segunda;
 
 ```bash
-docker build -t minha-api:1.0 .      # constrói a imagem
-docker run -d -p 8080:8080 minha-api:1.0   # executa o contêiner
-docker compose up -d --build         # sobe API + banco + front-end
+git tag n1
+git push origin n1
 ```
 
-Conceitos: imagem, contêiner, Dockerfile, volume, rede, Compose e registries.
+- O projeto deve executar seguindo **apenas as instruções do README**;
+- Use somente **dados fictícios**, sem dados pessoais reais.
 
-➡️ Detalhes em [`tutorial_docker.md`](tutorial_docker.md).
+### Demonstração
 
----
+Cada aluno apresenta o projeto funcionando, explica um trecho escolhido pelo professor e faz **uma pequena alteração no código na hora**.
 
-## 🧪 Ferramentas do curso
+### Publicação
 
-| Finalidade | Ferramentas |
-|---|---|
-| IDE/Editor | IntelliJ IDEA, Eclipse, VS Code |
-| Linguagem/Build | Java 17+, Maven (ou Gradle) |
-| Framework | Spring Boot (start.spring.io) |
-| Teste de APIs | Postman, Insomnia, curl, SoapUI (SOAP), GraphiQL (GraphQL) |
-| Banco de dados | H2 (desenvolvimento), PostgreSQL ou MySQL |
-| Contêineres | Docker Desktop / Docker Engine, Docker Compose |
-| Versionamento | Git + GitHub/GitLab |
-| Documentação | OpenAPI/Swagger (springdoc) |
+Os projetos são corrigidos a partir do GitHub. Os selecionados na N2 poderão ser publicados pelo professor na hospedagem da disciplina, cada um com o próprio banco de dados. A publicação **não vale nota**.
 
----
+## 9. Cronograma Resumo
 
-## 🗓️ Plano de aulas sugerido
+| Etapa | Conteúdo | Encontros | Data de Entrega |
+|---|---|---|---|
+| **N1** | REST, back-end em camadas e banco de dados | 1 a 8 | a definir |
+| **N2** | API externa, autenticação, testes, GraphQL, Docker e front-end | 9 a 15 | a definir |
 
-Carga horária de **60 horas** (referência: 15 encontros de 4 h; ajustar ao calendário real).
+## 10. Checklist do Aluno
 
-| Encontro | Tema | Material |
-|---|---|---|
-| 1 | Apresentação, revisão de HTTP e da arquitetura web | Este guia |
-| 2 | WebServices: conceitos, XML e SOAP | `tutorial_webservices_soap_wsdl.md` |
-| 3 | WSDL, consumo de serviços SOAP; SaaS, IaaS e PaaS | `tutorial_webservices_soap_wsdl.md` |
-| 4 | Arquitetura REST: princípios, recursos, verbos e status | `tutorial_rest_restful.md` |
-| 5 | Projeto de APIs RESTful; Postman e OpenAPI | `tutorial_rest_restful.md` |
-| 6 | Back-end I: Spring Boot, camadas, controller e service | `tutorial_backend_spring_boot.md` |
-| 7 | Back-end II: JPA, repositórios e relacionamentos | `tutorial_backend_spring_boot.md` |
-| 8 | Back-end III: DTOs, validação e tratamento de erros; **entrega N1** | `tutorial_backend_spring_boot.md` |
-| 9 | Consumo de APIs externas, CORS e integração com o front-end | `tutorial_backend_spring_boot.md` |
-| 10 | Segurança: autenticação e JWT | `tutorial_backend_spring_boot.md` |
-| 11 | Testes automatizados e documentação | `tutorial_backend_spring_boot.md` |
-| 12 | GraphQL I: schema, queries e mutations | `tutorial_graphql.md` |
-| 13 | GraphQL II: Spring for GraphQL e consumo no front-end | `tutorial_graphql.md` |
-| 14 | Docker: imagens, contêineres, Dockerfile e volumes | `tutorial_docker.md` |
-| 15 | Docker Compose, boas práticas e **entrega N2** | `tutorial_docker.md` |
-
----
-
-## 📝 Avaliação
-
-| Nota | Composição |
-|---|---|
-| **N1** | Projeto — 1ª entrega (WebServices + REST + Back-end) |
-| **N2** | Projeto — 2ª entrega (GraphQL + Docker + integração) |
-
-Critérios detalhados e datas em [`projeto_programacao_web_II_N1_N2.md`](projeto_programacao_web_II_N1_N2.md).
-
----
-
-## 🧭 Roteiro de aprendizado
+**N1**
 
 ```
-1. HTTP e JSON
-2. WebServices (SOAP/WSDL) e nuvem (SaaS/IaaS/PaaS)
-3. REST e boas práticas de APIs
-4. Back-end em camadas (Spring Boot + JPA)
-5. Segurança, testes e documentação
-6. GraphQL
-7. Docker e Compose
-8. (Depois) CI/CD, Kubernetes, mensageria, microsserviços
+☐ banco.sql cria as tabelas e os dados sem erro
+☐ CRUD completo em 2 recursos e listagem no terceiro
+☐ Id inexistente devolve 404, e dado inválido devolve 422
+☐ Nenhum SQL montado com texto vindo do usuário
+☐ config.php NÃO está no GitHub
+☐ Coleção do Postman e README completos
+☐ Tag n1 enviada
 ```
 
-### Checklist do desenvolvedor back-end
+**N2**
 
 ```
-☐ HTTP (verbos, status, cabeçalhos)
-☐ JSON e XML
-☐ REST (recursos, URIs, idempotência)
-☐ SOAP/WSDL (reconhecer e consumir)
-☐ Java + Spring Boot
-☐ JPA/Hibernate e SQL
-☐ Validação e tratamento de erros
-☐ Autenticação (JWT) e CORS
-☐ Testes (JUnit, Mockito, MockMvc)
-☐ OpenAPI/Swagger
-☐ GraphQL
-☐ Docker e Docker Compose
-☐ Git
-☐ Variáveis de ambiente e segurança de segredos
+☐ Erros apontados na N1 corrigidos
+☐ docker compose up funciona em uma pasta recém-clonada
+☐ Os dados continuam após parar e subir os contêineres
+☐ Rota de escrita sem JWT devolve 401
+☐ GraphQL com 2 queries e 1 mutation
+☐ Front-end com login, listagem e cadastro
+☐ 5 testes passando
+☐ Swagger e README atualizados
+☐ Tag n2 enviada
 ```
 
----
+## 11. Observações Finais
 
-## 📚 Bibliografia
+- O uso de conteúdo copiado de terceiros sem autoria/adaptação própria não será aceito;
+- Ferramentas de IA podem ser usadas como apoio, mas o aluno deve **compreender e saber explicar** todo o código entregue;
+- **Nunca** versionar senhas, tokens ou chaves de API. Se acontecer, troque a senha: apagar o arquivo não a remove do histórico do Git;
+- Dúvidas técnicas devem ser encaminhadas ao professor durante os encontros ou horário de atendimento;
+- Alterações neste documento poderão ser comunicadas em sala pelo professor responsável.
+
+## 12. Bibliografia
 
 ### Bibliografia Básica
 
@@ -286,17 +229,6 @@ Critérios detalhados e datas em [`projeto_programacao_web_II_N1_N2.md`](projeto
 
 ---
 
-## 📎 Links úteis
-
-- **Spring Boot**: [spring.io/projects/spring-boot](https://spring.io/projects/spring-boot) · **Initializr**: [start.spring.io](https://start.spring.io)
-- **MDN HTTP**: [developer.mozilla.org/pt-BR/docs/Web/HTTP](https://developer.mozilla.org/pt-BR/docs/Web/HTTP)
-- **OpenAPI**: [swagger.io/specification](https://swagger.io/specification/)
-- **GraphQL**: [graphql.org](https://graphql.org/learn/)
-- **Docker Docs**: [docs.docker.com](https://docs.docker.com)
-- **Postman**: [postman.com](https://www.postman.com)
-- **OWASP API Security**: [owasp.org/API-Security](https://owasp.org/API-Security/)
-- **ViaCEP (API pública para prática)**: [viacep.com.br](https://viacep.com.br)
-
----
-
-*Centro Universitário Alves Faria — UniAlfa · Curso de ADS · Disciplina de Programação Web II · Professor: George Mendes Marra*
+*Centro Universitário Alves Faria — UniAlfa*
+*Curso de Análise e Desenvolvimento de Sistemas — Disciplina de Programação Web II*
+*Professor: George Mendes Marra*
